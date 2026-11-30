@@ -1,8 +1,8 @@
-# ASES FUTA · Builder of the Week
+# ASENS FUTA · Builder of the Week
 
-The official **launchpad and showcase** of the Association of Software Engineering Students (ASES), FUTA Chapter. Students verify their FUTA student ID card, ship what they built this week, and the department votes. Every Monday at 00:00 WAT the race locks, the #1 build is crowned **Builder of the Week**, and the week moves to the archive — forever.
+The official **launchpad and showcase** of ASENS, FUTA Chapter (Software Engineering). Students verify their FUTA student ID card, ship what they built this week, and the department votes. Every Monday at 00:00 WAT the race locks, the #1 build is crowned **Builder of the Week**, and the week moves to the archive — forever.
 
-Design language: strict black-and-white monochrome with an **iOS-style Liquid Glass** material system — layered backdrop blur + saturation, specular top highlights, gradient edge light, depth shadows, and real rim refraction (SVG displacement lens) on floating chrome — inspired by [opencircle.cc](https://opencircle.cc) and the ranked weekly loop of [awesomeindie.com](https://awesomeindie.com).
+Design language: strict black-and-white monochrome over a true `#000000` background, set in **Funnel Display** (headings) and **Hanken Grotesk** (body) with **Phosphor** icons, and an **iOS Liquid Glass** material system — layered backdrop blur + saturation, a pointer-tracked specular that glides toward the cursor, asymmetric edge light, and real rim refraction (SVG displacement lens) on floating chrome — inspired by [opencircle.cc](https://opencircle.cc) and the ranked weekly loop of [awesomeindie.com](https://awesomeindie.com).
 
 | Launchpad | Archive |
 | --- | --- |
@@ -30,17 +30,17 @@ Design language: strict black-and-white monochrome with an **iOS-style Liquid Gl
 
 | Token | Dark | Light |
 | --- | --- | --- |
-| Background | `#0a0a0a` | `#ffffff` |
+| Background | `#000000` | `#ffffff` |
 | Foreground | `#f4f4f5` | `#0a0a0a` |
 | Gold / Silver / Bronze | `#f0d57a` / `#d4d4d8` / `#c08552` | darkened for contrast |
 
 Glass materials (see `src/app/globals.css`):
 
-- `.glass` — base lens: translucent gradient fill, `backdrop-filter: blur(20px) saturate(170%)`, inset specular highlight, gradient edge, depth shadow, hover sheen.
-- `.glass-strong` — floating chrome (modals, dropdowns): `blur(34px) saturate(200%)`, brighter edge, plus a **rim-refraction overlay** driven by an SVG `feTurbulence` + `feDisplacementMap` filter (`#liquid-lens` in `src/app/layout.tsx`), masked to the element rim so content stays crisp.
-- `.dock` — the floating bottom dock, heaviest material with dual specular blooms.
-- `.glass-btn` / `.chip` / `.frost-pill` — buttons, tech pills and pill inputs.
-- `.glass-lift` — hover physics: lift, brightened specular, deeper shadow. Disabled under `prefers-reduced-motion`.
+- `.glass` — base lens: translucent gradient fill, `backdrop-filter: blur(28px) saturate(190%)`, inset crown highlight, dark under-belly shadow, and a **pointer-tracked specular** (`--gx`/`--gy` registered custom properties) that glides toward the cursor.
+- `.glass-strong` — floating chrome (header pill, modals, dropdowns): `blur(46px) saturate(220%)`, brighter edge, plus a **rim-refraction overlay** driven by an SVG `feTurbulence` + `feDisplacementMap` filter (`#liquid-lens`), masked to the element rim so content stays crisp; regular glass uses a gentler `#liquid-lens-soft`.
+- `.dock` — the floating bottom dock, heaviest material.
+- `.glass-btn` / `.chip` / `.frost-pill` — buttons, tech pills and pill inputs (hover physics stay calm: no drop-shadow growth).
+- `.glass-lift` — subtle lift + edge response. Disabled under `prefers-reduced-motion`.
 
 Ambient radial gradients are painted behind the page (`body::before`) so the glass has light to refract.
 
@@ -50,7 +50,7 @@ Ambient radial gradients are painted behind the page (`body::before`) so the gla
 - **Tailwind CSS 4** + `tw-animate-css`
 - **Prisma ORM** → **Neon Postgres** (pooled + direct endpoints)
 - **Auth**: custom signed session cookies (HMAC, `AUTH_SECRET`) issued only after ID verification
-- **Vision/OCR**: Google Gemini (`gemini-2.5-flash`) → Tesseract.js fallback
+- **Vision/OCR**: Google Gemini (`gemini-2.0-flash`) → Tesseract.js fallback
 - **Images**: `@vercel/og` (Satori) for winner cards; local media storage via `/api/media`
 - **Cron**: Vercel Cron via `vercel.json`
 
@@ -110,12 +110,17 @@ Skips the card-OCR checks if `/tmp/test_id_card.png` is absent. Requires the env
 | `POST /api/cron/rollover` | Weekly rollover (`Authorization: Bearer CRON_SECRET`) |
 | `GET /api/admin/…` | Directorate-only cycle/moderation endpoints |
 
-## Deployment (Vercel + Neon)
+## Deployment (pxxl.app + Neon)
 
 1. Create a Neon project; copy the pooled URL (with `pgbouncer=true`) into `DATABASE_URL` and the direct URL into `DIRECT_URL`.
-2. Set `AUTH_SECRET`, `CRON_SECRET`, `ADMIN_MATRICS`, optional `GEMINI_API_KEY` in Vercel project env.
-3. `npm run db:push` against production, then seed if desired.
-4. `vercel.json` already registers the weekly cron (`0 23 * * 0` → `/api/cron/rollover`, protected by `CRON_SECRET`).
+2. On pxxl.app, import this GitHub repo. Build command `npm run build`, start command `npm start` (standalone server, plain Node).
+3. Add `AUTH_SECRET`, `CRON_SECRET`, `ADMIN_MATRICS`, optional `GEMINI_API_KEY` in the pxxl Environment Variables section.
+4. Run `npm run db:deploy` (Prisma migrate deploy) against the production database once.
+5. Schedule the weekly rollover: `POST /api/cron/rollover` with `Authorization: Bearer <CRON_SECRET>` just before Monday 00:00 WAT — any scheduler works (pxxl cron, GitHub Actions, cron-job.org). On Vercel, `vercel.json` registers it automatically.
+
+## Secrets policy
+
+This repo is **public** and must stay key-free — including git history. Canonical secret values live in the private companion repo [`asens-deploy-secrets`](https://github.com/Resolutefemi/asens-deploy-secrets) and are pasted into the hosting provider's environment settings from there. Never commit `.env`, and never paste real keys into issues or pull requests.
 
 ## Privacy
 

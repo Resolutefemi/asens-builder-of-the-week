@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { MessageSquare, SendHorizonal } from "lucide-react";
+import { ChatCircle as ChatCircle, PaperPlaneRight as PaperPlaneRight } from "@phosphor-icons/react/ssr";
 import { Avatar } from "./avatar";
 import { cn, timeAgo } from "@/lib/utils";
 
@@ -63,8 +63,8 @@ export function CommentSection({
 
   return (
     <section aria-label="Feedback" className="mt-10">
-      <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
-        <MessageSquare className="h-4.5 w-4.5" />
+      <h2 className="font-display flex items-center gap-2 text-lg font-medium tracking-tight">
+        <ChatCircle className="h-4.5 w-4.5" />
         Feedback
         <span className="font-mono text-xs font-normal text-subtle">
           ({comments.length})
@@ -94,13 +94,13 @@ export function CommentSection({
               onClick={submit}
               disabled={busy || text.trim().length < 2}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all active:scale-95",
+                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all active:scale-95",
                 text.trim().length < 2
                   ? "cursor-not-allowed bg-muted text-subtle"
                   : "bg-foreground text-background hover:opacity-85"
               )}
             >
-              <SendHorizonal className="h-4 w-4" />
+              <PaperPlaneRight className="h-4 w-4" />
               {busy ? "Posting..." : "Post feedback"}
             </button>
           </div>
@@ -121,7 +121,7 @@ export function CommentSection({
               <div className="flex items-center gap-2.5">
                 <Avatar mediaId={c.student.avatarMediaId} name={c.student.fullName} className="h-7 w-7 text-[10px]" />
                 <div className="min-w-0 leading-tight">
-                  <p className="truncate text-sm font-semibold">{c.student.fullName}</p>
+                  <p className="truncate text-sm font-medium">{c.student.fullName}</p>
                   <p className="font-mono text-[10px] text-subtle">
                     {c.student.matricNumber}
                   </p>

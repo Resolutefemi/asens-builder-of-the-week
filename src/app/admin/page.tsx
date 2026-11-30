@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarDays, Crown, Download, ShieldAlert, Trophy } from "lucide-react";
+import { Calendar as Calendar, Crown, DownloadSimple as DownloadSimple, ShieldWarning as ShieldWarning, Trophy } from "@phosphor-icons/react/ssr";
 import { getCurrentStudent } from "@/lib/auth";
 import { getActiveCycle, cycleLabel, monthName } from "@/lib/cycles";
 import { db } from "@/lib/db";
@@ -15,8 +15,8 @@ export default async function AdminPage() {
   if (!student.isAdmin) {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center sm:py-24">
-        <ShieldAlert className="mx-auto h-10 w-10 text-subtle" />
-        <h1 className="mt-4 text-2xl font-extrabold tracking-tight">
+        <ShieldWarning className="mx-auto h-10 w-10 text-subtle" />
+        <h1 className="font-display mt-4 text-2xl font-medium tracking-tight">
           Directorate access only
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -47,7 +47,7 @@ export default async function AdminPage() {
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
           Directorate console
         </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h1 className="font-display mt-2 text-3xl font-medium tracking-tight sm:text-4xl">
           Admin
         </h1>
       </div>
@@ -56,8 +56,8 @@ export default async function AdminPage() {
       <section className="glass rounded-3xl p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
-              <CalendarDays className="h-5 w-5" /> {cycleLabel(cycle)}
+            <h2 className="font-display flex items-center gap-2 text-lg font-medium tracking-tight">
+              <Calendar className="h-5 w-5" /> {cycleLabel(cycle)}
             </h2>
             <p className="mt-1.5 font-mono text-xs text-muted-foreground">
               {new Date(cycle.startDate).toLocaleDateString("en-NG", { day: "numeric", month: "short" })} →{" "}
@@ -77,7 +77,7 @@ export default async function AdminPage() {
 
       {/* Moderation */}
       <section className="mt-8">
-        <h2 className="mb-4 text-lg font-bold tracking-tight">
+        <h2 className="font-display mb-4 text-lg font-medium tracking-tight">
           Moderate this week&apos;s submissions
         </h2>
         {activeProjects.length === 0 ? (
@@ -94,7 +94,7 @@ export default async function AdminPage() {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/project/${p.slug}`}
-                    className="truncate text-sm font-bold transition-opacity hover:opacity-80"
+                    className="truncate text-sm font-medium transition-opacity hover:opacity-80"
                   >
                     {p.title}
                   </Link>
@@ -112,7 +112,7 @@ export default async function AdminPage() {
 
       {/* Winner cards */}
       <section className="mt-10">
-        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold tracking-tight">
+        <h2 className="font-display mb-4 flex items-center gap-2 text-lg font-medium tracking-tight">
           <Crown className="h-5 w-5 text-gold" /> Builder of the Week cards
         </h2>
         {archived.length === 0 ? (
@@ -129,7 +129,7 @@ export default async function AdminPage() {
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
                     {monthName(c.month)} {c.year} · Week {c.weekNumber}
                   </p>
-                  <p className="mt-0.5 truncate text-sm font-bold">
+                  <p className="mt-0.5 truncate text-sm font-medium">
                     {c.winner
                       ? `${c.winner.student.fullName} — ${c.winner.project.title}`
                       : "No winner recorded"}
@@ -142,9 +142,9 @@ export default async function AdminPage() {
                     rel="noopener noreferrer"
                     aria-label="Download winner card PNG"
                     title="Download winner card PNG"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-xs font-semibold transition-colors hover:border-border-strong"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-xs font-medium transition-colors hover:border-border-strong"
                   >
-                    <Download className="h-3.5 w-3.5" /> PNG
+                    <DownloadSimple className="h-3.5 w-3.5" /> PNG
                   </a>
                 )}
               </div>

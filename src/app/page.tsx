@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BadgeCheck, ChevronRight, Rocket, Trophy } from "lucide-react";
+import { SealCheck as SealCheck, CaretRight as CaretRight, Rocket, Trophy } from "@phosphor-icons/react/ssr";
 import { getActiveCycle, cycleLabel } from "@/lib/cycles";
 import { getRankedProjectsForCycle } from "@/lib/queries";
 import { getCurrentStudent } from "@/lib/auth";
@@ -31,7 +31,7 @@ export default async function HomePage() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         {/* Top 3 podium */}
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold tracking-tight sm:text-xl">
+          <h2 className="font-display text-lg font-medium tracking-tight sm:text-xl">
             The Podium
           </h2>
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
@@ -43,7 +43,7 @@ export default async function HomePage() {
         {/* Ranked feed */}
         <div className="mt-14">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-bold tracking-tight sm:text-xl">
+            <h2 className="font-display text-lg font-medium tracking-tight sm:text-xl">
               This Week&apos;s Launches
             </h2>
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
@@ -54,14 +54,14 @@ export default async function HomePage() {
           {projects.length === 0 ? (
             <div className="glass flex flex-col items-center gap-3 rounded-3xl border-dashed px-6 py-16 text-center">
               <Rocket className="h-8 w-8 text-subtle" />
-              <p className="text-base font-bold">No builds yet this week</p>
+              <p className="text-base font-medium">No builds yet this week</p>
               <p className="max-w-sm text-sm text-muted-foreground">
                 The podium is wide open. Be the first to launch what you
                 shipped and set the bar for the department.
               </p>
               <Link
                 href="/submit"
-                className="mt-2 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+                className="mt-2 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
               >
                 <Rocket className="h-4 w-4" /> Launch the first build
               </Link>
@@ -83,11 +83,11 @@ export default async function HomePage() {
 
         {/* How it works */}
         <div className="glass mt-16 rounded-3xl p-6 sm:p-8">
-          <h2 className="text-lg font-bold tracking-tight">How the launchpad works</h2>
+          <h2 className="font-display text-lg font-medium tracking-tight">How the launchpad works</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {[
               {
-                icon: BadgeCheck,
+                icon: SealCheck,
                 title: "Verify your ID",
                 body: "Snap your FUTA student ID card. We extract your name and SEN/XX/XXXX matric number automatically — no passwords.",
               },
@@ -104,7 +104,7 @@ export default async function HomePage() {
             ].map((step) => (
               <div key={step.title} className="glass rounded-2xl p-5">
                 <step.icon className="h-5 w-5 text-muted-foreground" />
-                <p className="mt-3 text-sm font-bold">{step.title}</p>
+                <p className="mt-3 text-sm font-medium">{step.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {step.body}
                 </p>
@@ -113,9 +113,9 @@ export default async function HomePage() {
           </div>
           <Link
             href="/archive"
-            className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+            className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            Browse past weeks in the archive <ChevronRight className="h-4 w-4" />
+            Browse past weeks in the archive <CaretRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

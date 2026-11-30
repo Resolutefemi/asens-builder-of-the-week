@@ -38,7 +38,7 @@ export function WinnerCardTemplate({
     {
       width: "1200px", height: "675px",
       display: "flex", flexDirection: "column",
-      background: "linear-gradient(135deg, #0A0A0A 0%, #111111 55%, #1A1814 100%)",
+      background: "linear-gradient(135deg, #000000 0%, #0A0908 55%, #131008 100%)",
       padding: "44px 56px",
       fontFamily: "sans-serif",
       position: "relative",

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Github, Globe, ImagePlus, Loader2, Plus, X } from "lucide-react";
+import { GithubLogo as GithubLogo, Globe, ImageSquare as ImageSquare, CircleNotch as CircleNotch, Plus, X } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 import { uploadImage } from "@/lib/client-image";
 
@@ -195,7 +195,7 @@ export function SubmitForm({ cycleLabel }: { cycleLabel: string }) {
       </div>
 
       <div className="glass rounded-3xl p-5 sm:p-6">
-        <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
           Links
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -212,7 +212,7 @@ export function SubmitForm({ cycleLabel }: { cycleLabel: string }) {
           </label>
           <label className="block">
             <span className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
-              <Github className="h-3.5 w-3.5" /> GitHub repo URL
+              <GithubLogo className="h-3.5 w-3.5" /> GitHub repo URL
             </span>
             <input
               value={repoUrl}
@@ -225,7 +225,7 @@ export function SubmitForm({ cycleLabel }: { cycleLabel: string }) {
       </div>
 
       <div className="glass rounded-3xl p-5 sm:p-6">
-        <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
           Media
         </h2>
         <div className="mt-4 grid grid-cols-4 gap-3">
@@ -235,7 +235,7 @@ export function SubmitForm({ cycleLabel }: { cycleLabel: string }) {
               <img src={thumbnail.url} alt="Project thumbnail" className="h-full w-full rounded-2xl object-cover" />
             ) : (
               <>
-                <ImagePlus className="h-5 w-5 text-subtle" />
+                <ImageSquare className="h-5 w-5 text-subtle" />
                 <span className="px-2 font-mono text-[10px] uppercase tracking-wider text-subtle">
                   thumbnail
                 </span>
@@ -279,7 +279,7 @@ export function SubmitForm({ cycleLabel }: { cycleLabel: string }) {
         onClick={submit}
         disabled={busy || !ready}
         className={cn(
-          "inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all active:scale-[0.99] sm:w-auto sm:self-start",
+          "inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all active:scale-[0.99] sm:w-auto sm:self-start",
           ready
             ? "bg-foreground text-background hover:opacity-85"
             : "cursor-not-allowed bg-muted text-subtle"
@@ -287,7 +287,7 @@ export function SubmitForm({ cycleLabel }: { cycleLabel: string }) {
       >
         {busy ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" /> Launching...
+            <CircleNotch className="h-4 w-4 animate-spin" /> Launching...
           </>
         ) : (
           <>
@@ -297,7 +297,7 @@ export function SubmitForm({ cycleLabel }: { cycleLabel: string }) {
       </button>
       {uploading && (
         <p className="flex items-center gap-2 font-mono text-[11px] text-subtle">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" /> compressing and uploading images...
+          <CircleNotch className="h-3.5 w-3.5 animate-spin" /> compressing and uploading images...
         </p>
       )}
     </div>

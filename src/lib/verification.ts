@@ -139,9 +139,27 @@ function parseOcrText(text: string): ExtractedId | null {
   const matricNumber = matricRaw ? normalizeMatric(matricRaw) : null;
 
   let fullName = "";
-  const nameLine = lines.find((l) => /^NAMES?\b/i.test(l));
-  if (nameLine) {
-    fullName = nameLine.replace(/^NAMES?\s*[:.\-]?\s*/i, "").replace(/[^A-Za-z'\- ]/g, "").trim();
+  const nameLineIdx = lines.findIndex((l) => /^NAMES?\b/i.test(l));
+  if (nameLineIdx >= 0) {
+    // "NAME: JOHN DOE" on one line, or "NAME:" with the value on the next
+    const inline = lines[nameLineIdx]
+      .replace(/^NAMES?\s*[:.\-]?\s*/i, "")
+      .replace(/[^A-Za-z'\- ]/g, "")
+      .trim();
+    if (inline.split(/\s+/).filter(Boolean).length >= 2 && inline.length >= 6) {
+      fullName = inline;
+    } else {
+      const next = lines
+        .slice(nameLineIdx + 1)
+        .map((l) => l.replace(/[^A-Za-z'\- ]/g, "").trim())
+        .find(
+          (l) =>
+            l.split(/\s+/).length >= 2 &&
+            l.length >= 6 &&
+            !/MATRIC|DEPT|LEVEL|FUTA|UNIVERSITY|STUDENT|IDENTITY|VALID|REGISTRAR|FACULTY|^NO\b/i.test(l)
+        );
+      fullName = next ?? "";
+    }
   } else {
     const candidate = lines
       .filter((l) => !/FUTA|UNIVERSITY|STUDENT|IDENTITY|MATRIC|DEPT|LEVEL|FACULTY|VALID|REGISTRAR|PHOTO/i.test(l))

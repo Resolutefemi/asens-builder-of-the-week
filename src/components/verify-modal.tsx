@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { Camera, IdCard, Upload, X, ShieldCheck } from "lucide-react";
+import { Camera, IdentificationCard as IdentificationCard, UploadSimple as UploadSimple, X, ShieldCheck } from "@phosphor-icons/react/ssr";
 import { LogoMark } from "./logo";
 
 export function VerifyModalTrigger({
@@ -52,7 +52,7 @@ export function VerifyModalTrigger({
               <div className="flex items-center gap-3">
                 <LogoMark size={44} />
                 <div className="leading-tight">
-                  <p className="text-sm font-bold">Student ID verification</p>
+                  <p className="text-sm font-medium">Student ID verification</p>
                   <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                     ASENS FUTA members only
                   </p>
@@ -88,7 +88,7 @@ export function VerifyModalTrigger({
                 className="glass glass-btn flex flex-col items-center gap-2 rounded-2xl p-4 text-center"
               >
                 <Camera className="h-5 w-5" />
-                <span className="text-sm font-semibold">Snap with camera</span>
+                <span className="text-sm font-medium">Snap with camera</span>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-subtle">
                   use device camera
                 </span>
@@ -98,8 +98,8 @@ export function VerifyModalTrigger({
                 onClick={() => setOpen(false)}
                 className="glass glass-btn flex flex-col items-center gap-2 rounded-2xl p-4 text-center"
               >
-                <Upload className="h-5 w-5" />
-                <span className="text-sm font-semibold">Upload a photo</span>
+                <UploadSimple className="h-5 w-5" />
+                <span className="text-sm font-medium">Upload a photo</span>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-subtle">
                   png or jpg
                 </span>
@@ -107,7 +107,7 @@ export function VerifyModalTrigger({
             </div>
 
             <p className="mt-4 text-center font-mono text-[11px] text-subtle">
-              <IdCard className="mr-1 inline h-3.5 w-3.5" />
+              <IdentificationCard className="mr-1 inline h-3.5 w-3.5" />
               Matric must match SEN/XX/XXXX
             </p>
           </div>

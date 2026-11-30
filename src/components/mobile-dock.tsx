@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, Home, Plus, User } from "lucide-react";
+import { Archive, House as House, Plus, User } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 type ViewerProp = {
@@ -20,7 +20,7 @@ export function MobileDock({ viewer }: { viewer: ViewerProp }) {
     : "/verify";
 
   const items = [
-    { href: "/", label: "Home", icon: Home },
+    { href: "/", label: "Home", icon: House },
     { href: "/archive", label: "Archive", icon: Archive },
     { href: "/submit", label: "Submit", icon: Plus, accent: true },
     { href: profileHref, label: viewer ? "Profile" : "Verify", icon: User },
@@ -45,7 +45,7 @@ export function MobileDock({ viewer }: { viewer: ViewerProp }) {
               aria-label="Submit this week's project"
               className="mx-1 flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background shadow-lg transition-transform hover:scale-105 active:scale-95"
             >
-              <Icon className="h-5 w-5" strokeWidth={2.4} />
+              <Icon className="h-5 w-5" weight="bold" />
             </Link>
           );
         }

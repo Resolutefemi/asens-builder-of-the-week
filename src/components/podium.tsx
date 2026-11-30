@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Trophy } from "lucide-react";
+import { Trophy } from "@phosphor-icons/react/ssr";
 import type { RankedProject } from "@/lib/queries";
 import { Avatar } from "./avatar";
 import { cn } from "@/lib/utils";
@@ -38,7 +38,7 @@ export function Podium({ top3 }: { top3: RankedProject[] }) {
                     mediaId={project.builder.avatarMediaId}
                     name={project.builder.fullName}
                     className={cn(
-                      "mb-3 h-16 w-16 border-2 bg-background text-lg font-bold sm:h-20 sm:w-24",
+                      "mb-3 h-16 w-16 border-2 bg-background text-lg font-medium sm:h-20 sm:w-24",
                       slot.rank === 1 && "h-20 w-20 sm:h-24 sm:w-24"
                     )}
                     ringClass={cn("ring-2 ring-offset-2 ring-offset-background", slot.ringClass)}
@@ -46,13 +46,13 @@ export function Podium({ top3 }: { top3: RankedProject[] }) {
                   {slot.rank === 1 && (
                     <Trophy className="mb-1.5 h-4 w-4 text-gold" />
                   )}
-                  <p className="line-clamp-1 w-full px-1 text-sm font-bold tracking-tight sm:text-base">
+                  <p className="line-clamp-1 w-full px-1 text-sm font-medium tracking-tight sm:text-base">
                     {project.title}
                   </p>
                   <p className="mt-0.5 line-clamp-1 w-full px-1 text-xs text-muted-foreground">
                     {project.builder.fullName}
                   </p>
-                  <p className="mt-1.5 font-mono text-sm font-bold tabular-nums text-muted-foreground">
+                  <p className="mt-1.5 font-mono text-sm font-medium tabular-nums text-muted-foreground">
                     {project.voteCount} <span className="text-[10px] font-normal uppercase tracking-wider text-subtle">votes</span>
                   </p>
                 </Link>
@@ -76,7 +76,7 @@ export function Podium({ top3 }: { top3: RankedProject[] }) {
                   slot.pedestalHeight
                 )}
               >
-                <span className="pt-2.5 font-mono text-xl font-bold text-subtle sm:text-2xl">
+                <span className="pt-2.5 font-mono text-xl font-medium text-subtle sm:text-2xl">
                   #{slot.rank}
                 </span>
               </div>
@@ -110,7 +110,7 @@ export function MonthlyTopCard({
         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
           Top builder · {new Date(Date.UTC(item.year, item.month - 1, 1)).toLocaleDateString("en-NG", { month: "long", year: "numeric" })}
         </p>
-        <p className="mt-0.5 truncate text-sm font-bold">{item.builder.fullName}</p>
+        <p className="mt-0.5 truncate text-sm font-medium">{item.builder.fullName}</p>
         <p className="truncate text-xs text-muted-foreground">
           {item.projectTitle} · {item.voteCount} votes
         </p>

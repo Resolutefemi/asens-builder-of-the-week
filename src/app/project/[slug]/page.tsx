@@ -1,13 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  BadgeCheck,
-  CalendarDays,
-  ExternalLink,
-  Github,
-  Github as GithubIcon,
-} from "lucide-react";
+import { ArrowLeft, SealCheck as SealCheck, Calendar as Calendar, ArrowUpRight as ArrowUpRight, GithubLogo as GithubLogo, GithubLogo as GithubIcon } from "@phosphor-icons/react/ssr";
 import { db } from "@/lib/db";
 import { getCurrentStudent } from "@/lib/auth";
 import { getActiveCycle } from "@/lib/cycles";
@@ -108,11 +101,11 @@ export default async function ProjectPage({
         {/* Main column */}
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
               {project.title}
             </h1>
             <span className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              <CalendarDays className="h-3.5 w-3.5" />
+              <Calendar className="h-3.5 w-3.5" />
               {cycleLabel(project.cycle)}
             </span>
           </div>
@@ -151,7 +144,7 @@ export default async function ProjectPage({
           ) : null}
 
           <div className="glass mt-8 rounded-3xl p-5 sm:p-6">
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
               About this build
             </h2>
             <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed sm:text-[15px]">
@@ -159,7 +152,7 @@ export default async function ProjectPage({
             </p>
             {project.techStack.length > 0 && (
               <>
-                <h3 className="mt-6 text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                <h3 className="mt-6 text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Tech stack
                 </h3>
                 <TechPills tags={project.techStack} className="mt-3" max={12} />
@@ -197,9 +190,9 @@ export default async function ProjectPage({
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
                 >
-                  <ExternalLink className="h-4 w-4" /> Live demo
+                  <ArrowUpRight className="h-4 w-4" /> Live demo
                 </a>
               )}
               {project.repoUrl && (
@@ -207,16 +200,16 @@ export default async function ProjectPage({
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-btn inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+                  className="glass-btn inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
                 >
-                  <Github className="h-4 w-4" /> Source code
+                  <GithubLogo className="h-4 w-4" /> Source code
                 </a>
               )}
             </div>
           </div>
 
           <div className="glass rounded-3xl p-5">
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
               The builder
             </h2>
             <Link
@@ -229,9 +222,9 @@ export default async function ProjectPage({
                 className="h-12 w-12 text-base"
               />
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-sm font-bold">{project.builder.fullName}</p>
+                <p className="truncate text-sm font-medium">{project.builder.fullName}</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                  <BadgeCheck className="h-3.5 w-3.5" /> {project.builder.matricNumber}
+                  <SealCheck className="h-3.5 w-3.5" /> {project.builder.matricNumber}
                 </p>
                 {project.builder.level && (
                   <p className="mt-0.5 text-xs text-subtle">

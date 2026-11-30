@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight as ArrowUpRight, GithubLogo as GithubLogo } from "@phosphor-icons/react/ssr";
 import type { RankedProject } from "@/lib/queries";
 import { Avatar } from "./avatar";
 import { TechPills } from "./tech-pills";
@@ -19,7 +19,7 @@ function Thumb({ project }: { project: RankedProject }) {
   }
   return (
     <div className="flex h-full w-full items-center justify-center bg-muted">
-      <span className="font-mono text-xl font-bold tracking-tight text-subtle">
+      <span className="font-mono text-xl font-medium tracking-tight text-subtle">
         {initialsOf(project.title).slice(0, 2)}
       </span>
     </div>
@@ -46,7 +46,7 @@ export function ProjectCard({
       <div className="flex flex-row items-start gap-4 sm:items-center sm:gap-5">
         <span
           className={cn(
-            "w-7 shrink-0 pt-0.5 text-center font-mono text-xl font-bold tabular-nums sm:pt-1",
+            "w-7 shrink-0 pt-0.5 text-center font-mono text-xl font-medium tabular-nums sm:pt-1",
             rank <= 3 ? "text-foreground" : "text-subtle"
           )}
         >
@@ -65,12 +65,12 @@ export function ProjectCard({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/project/${project.slug}`}
-              className="truncate text-base font-bold tracking-tight transition-opacity hover:opacity-80 sm:text-lg"
+              className="truncate text-base font-medium tracking-tight transition-opacity hover:opacity-80 sm:text-lg"
             >
               {project.title}
             </Link>
             {showWinner && project.winnerCycleId && (
-              <span className="rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-gold">
+              <span className="rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-gold">
                 Winner
               </span>
             )}
@@ -90,7 +90,7 @@ export function ProjectCard({
                 title="Live demo"
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
               >
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             )}
             {project.repoUrl && (
@@ -102,7 +102,7 @@ export function ProjectCard({
                 title="GitHub repository"
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
               >
-                <Github className="h-3.5 w-3.5" />
+                <GithubLogo className="h-3.5 w-3.5" />
               </a>
             )}
           </div>

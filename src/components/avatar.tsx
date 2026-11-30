@@ -28,7 +28,7 @@ export function Avatar({
           className="h-full w-full object-cover"
         />
       ) : (
-        <span className="font-semibold tracking-wide">
+        <span className="font-medium tracking-wide">
           {initialsOf(name)}
         </span>
       )}

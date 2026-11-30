@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronUp, Lock } from "lucide-react";
+import { CaretUp as CaretUp, Lock } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 export function UpvoteButton({
@@ -79,7 +79,7 @@ export function UpvoteButton({
               : "Verify your ID to upvote"
       }
       className={cn(
-        "group flex items-center gap-1.5 rounded-full border font-semibold transition-all active:scale-95 disabled:cursor-not-allowed",
+        "group flex items-center gap-1.5 rounded-full border font-medium transition-all active:scale-95 disabled:cursor-not-allowed",
         size === "sm" ? "px-2.5 py-1.5 text-xs" : "px-3.5 py-2 text-sm",
         voted
           ? "border-foreground bg-foreground text-background"
@@ -91,13 +91,13 @@ export function UpvoteButton({
       {locked ? (
         <Lock className={size === "sm" ? "h-3 w-3" : "h-4 w-4"} />
       ) : (
-        <ChevronUp
+        <CaretUp
           className={cn(
             "transition-transform",
             size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4",
             voted && "-translate-y-px"
           )}
-          strokeWidth={2.5}
+          weight="bold"
         />
       )}
       <span className="font-mono tabular-nums">{count}</span>

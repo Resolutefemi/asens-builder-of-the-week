@@ -1,16 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import {
-  BadgeCheck,
-  CalendarDays,
-  Github,
-  Twitter,
-  Globe,
-  Linkedin,
-  Trophy,
-  Users,
-  FolderGit2,
-} from "lucide-react";
+import { SealCheck as SealCheck, Calendar as Calendar, GithubLogo as GithubLogo, TwitterLogo, Globe, LinkedinLogo, Trophy, Users, GitBranch } from "@phosphor-icons/react/ssr";
 import { db } from "@/lib/db";
 import { getCurrentStudent } from "@/lib/auth";
 import { getActiveCycle } from "@/lib/cycles";
@@ -66,9 +56,9 @@ export default async function BuilderPage({
 
   const links = [
     student.portfolioUrl ? { href: student.portfolioUrl, label: "Portfolio", icon: Globe } : null,
-    student.githubUsername ? { href: `https://github.com/${student.githubUsername}`, label: `@${student.githubUsername}`, icon: Github } : null,
-    student.twitterUrl ? { href: student.twitterUrl, label: "X / Twitter", icon: Twitter } : null,
-    student.linkedinUrl ? { href: student.linkedinUrl, label: "LinkedIn", icon: Linkedin } : null,
+    student.githubUsername ? { href: `https://github.com/${student.githubUsername}`, label: `@${student.githubUsername}`, icon: GithubLogo } : null,
+    student.twitterUrl ? { href: student.twitterUrl, label: "X / Twitter", icon: TwitterLogo } : null,
+    student.linkedinUrl ? { href: student.linkedinUrl, label: "LinkedIn", icon: LinkedinLogo } : null,
   ].filter(Boolean) as Array<{ href: string; label: string; icon: typeof Globe }>;
 
   const totalVotes = projects.reduce((sum, p) => sum + p.voteCount, 0);
@@ -86,11 +76,11 @@ export default async function BuilderPage({
               ringClass="ring-2 ring-gold ring-offset-2 ring-offset-background"
             />
             <div className="min-w-0 flex-1">
-              <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <h1 className="font-display text-2xl font-medium tracking-tight sm:text-3xl">
                 {student.fullName}
               </h1>
               <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
-                <BadgeCheck className="h-4 w-4 text-foreground" />
+                <SealCheck className="h-4 w-4 text-foreground" />
                 {student.matricNumber}
                 <span className="chip ml-1 rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wider text-subtle">
                   Verified
@@ -109,19 +99,19 @@ export default async function BuilderPage({
             </div>
             <div className="flex gap-6 sm:self-start">
               <div className="text-center">
-                <p className="font-mono text-2xl font-bold tabular-nums">{projects.length}</p>
+                <p className="font-mono text-2xl font-medium tabular-nums">{projects.length}</p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
                   Launches
                 </p>
               </div>
               <div className="text-center">
-                <p className="font-mono text-2xl font-bold tabular-nums">{totalVotes}</p>
+                <p className="font-mono text-2xl font-medium tabular-nums">{totalVotes}</p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
                   Upvotes
                 </p>
               </div>
               <div className="text-center">
-                <p className="font-mono text-2xl font-bold tabular-nums">{badges.length}</p>
+                <p className="font-mono text-2xl font-medium tabular-nums">{badges.length}</p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
                   Wins
                 </p>
@@ -153,10 +143,10 @@ export default async function BuilderPage({
         {/* Sub-stats row */}
         <div className="grid grid-cols-2 divide-x divide-border border-border sm:grid-cols-3 sm:divide-x">
           <div className="flex items-center gap-3 px-6 py-4">
-            <CalendarDays className="h-4 w-4 text-subtle" />
+            <Calendar className="h-4 w-4 text-subtle" />
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">Joined</p>
-              <p suppressHydrationWarning className="mt-0.5 text-sm font-semibold">
+              <p suppressHydrationWarning className="mt-0.5 text-sm font-medium">
                 {formatDate(student.createdAt)}
               </p>
             </div>
@@ -167,7 +157,7 @@ export default async function BuilderPage({
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
                 Latest win
               </p>
-              <p className="mt-0.5 text-sm font-semibold">
+              <p className="mt-0.5 text-sm font-medium">
                 {badges[0]
                   ? `Week ${badges[0].cycle.weekNumber}`
                   : "Not yet"}
@@ -180,7 +170,7 @@ export default async function BuilderPage({
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
                 GitHub
               </p>
-              <p className="mt-0.5 text-sm font-semibold">
+              <p className="mt-0.5 text-sm font-medium">
                 {github
                   ? `${github.public_repos} repos · ${github.followers} followers`
                   : student.githubUsername
@@ -195,7 +185,7 @@ export default async function BuilderPage({
       {/* Winner badges */}
       {badges.length > 0 && (
         <section className="mt-8" aria-label="Builder of the Week badges">
-          <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
+          <h2 className="font-display flex items-center gap-2 text-lg font-medium tracking-tight">
             <Trophy className="h-5 w-5 text-gold" /> Builder of the Week
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -209,7 +199,7 @@ export default async function BuilderPage({
                 </p>
                 <Link
                   href={`/project/${b.project.slug}`}
-                  className="mt-1.5 block truncate text-sm font-bold transition-opacity hover:opacity-80"
+                  className="mt-1.5 block truncate text-sm font-medium transition-opacity hover:opacity-80"
                 >
                   {b.project.title}
                 </Link>
@@ -224,8 +214,8 @@ export default async function BuilderPage({
 
       {/* Portfolio grid */}
       <section className="mt-10" aria-label="Project portfolio">
-        <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
-          <FolderGit2 className="h-5 w-5" /> Every build, every week
+        <h2 className="font-display flex items-center gap-2 text-lg font-medium tracking-tight">
+          <GitBranch className="h-5 w-5" /> Every build, every week
         </h2>
         <div className="mt-4 flex flex-col gap-4">
           {projects.length === 0 ? (

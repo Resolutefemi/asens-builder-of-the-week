@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, RefreshCcw, Trash2 } from "lucide-react";
+import { CircleNotch as CircleNotch, ArrowsClockwise as ArrowsClockwise, Trash as Trash } from "@phosphor-icons/react/ssr";
 
 export function RolloverButton() {
   const router = useRouter();
@@ -45,9 +45,9 @@ export function RolloverButton() {
         type="button"
         onClick={run}
         disabled={busy}
-        className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-70"
+        className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-70"
       >
-        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCcw className="h-4 w-4" />}
+        {busy ? <CircleNotch className="h-4 w-4 animate-spin" /> : <ArrowsClockwise className="h-4 w-4" />}
         Run weekly rollover
       </button>
       {result && (
@@ -80,7 +80,7 @@ export function DeleteProjectButton({ projectId, title }: { projectId: string; t
       aria-label={`Remove ${title}`}
       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-red-500/50 hover:text-red-500 disabled:opacity-50"
     >
-      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+      {busy ? <CircleNotch className="h-4 w-4 animate-spin" /> : <Trash className="h-4 w-4" />}
     </button>
   );
 }

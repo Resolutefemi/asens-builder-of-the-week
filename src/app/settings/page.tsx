@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Settings as SettingsIcon } from "lucide-react";
+import { Gear as SettingsIcon } from "@phosphor-icons/react/ssr";
 import { getCurrentStudent } from "@/lib/auth";
 import { ProfileForm } from "@/components/profile-form";
 import { VerifyModalTrigger } from "@/components/verify-modal";
@@ -14,7 +14,7 @@ export default async function SettingsPage() {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center sm:py-24">
         <SettingsIcon className="mx-auto h-10 w-10 text-subtle" />
-        <h1 className="mt-4 text-2xl font-extrabold tracking-tight">
+        <h1 className="font-display mt-4 text-2xl font-medium tracking-tight">
           Verify your student ID first
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -22,7 +22,7 @@ export default async function SettingsPage() {
           photo and you are in.
         </p>
         <div className="mt-6 flex justify-center">
-          <VerifyModalTrigger className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-85" />
+          <VerifyModalTrigger className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85" />
         </div>
       </div>
     );
@@ -34,7 +34,7 @@ export default async function SettingsPage() {
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
           Profile settings
         </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h1 className="font-display mt-2 text-3xl font-medium tracking-tight sm:text-4xl">
           Make your showcase yours
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -43,7 +43,7 @@ export default async function SettingsPage() {
           shape.{" "}
           <Link
             href={`/builder/${student.matricNumber.replaceAll("/", "-")}`}
-            className="font-semibold text-foreground underline underline-offset-4"
+            className="font-medium text-foreground underline underline-offset-4"
           >
             View public profile
           </Link>

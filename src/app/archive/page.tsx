@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Archive as ArchiveIcon } from "lucide-react";
+import { Archive as ArchiveIcon } from "@phosphor-icons/react/ssr";
 import { getCurrentStudent } from "@/lib/auth";
 import {
   getArchivedProjects,
@@ -60,8 +60,8 @@ export default async function ArchivePage({
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <div className="mb-8 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-            The Archive
+          <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
+            The ArchiveIcon
           </h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             Every locked week lives here — winners crowned, votes frozen. The
@@ -85,7 +85,7 @@ export default async function ArchivePage({
 
       {monthly.length > 0 && (
         <section className="mt-10" aria-label="Monthly top builders">
-          <h2 className="mb-4 text-lg font-bold tracking-tight">Monthly Top Builders</h2>
+          <h2 className="font-display mb-4 text-lg font-medium tracking-tight">Monthly Top Builders</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {monthly.map((m) => (
               <MonthlyTopCard key={`${m.year}-${m.month}`} item={m} />
@@ -98,7 +98,7 @@ export default async function ArchivePage({
         {groups.length === 0 ? (
           <div className="glass flex flex-col items-center gap-3 rounded-3xl border-dashed px-6 py-16 text-center">
             <ArchiveIcon className="h-8 w-8 text-subtle" />
-            <p className="text-base font-bold">
+            <p className="text-base font-medium">
               {hasFilters ? "Nothing matches those filters" : "No archived weeks yet"}
             </p>
             <p className="max-w-sm text-sm text-muted-foreground">
@@ -111,7 +111,7 @@ export default async function ArchivePage({
           groups.map((g) => (
             <section key={g.cycle.id} aria-label={cycleLabel({ ...g.cycle, startDate: new Date() })}>
               <div className="mb-4 flex items-center justify-between border-b border-border pb-2">
-                <h2 className="font-mono text-sm font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                <h2 className="font-display font-mono text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
                   Week {g.cycle.weekNumber} · {monthName(g.cycle.month)} {g.cycle.year}
                 </h2>
                 <span className="font-mono text-[11px] text-subtle">

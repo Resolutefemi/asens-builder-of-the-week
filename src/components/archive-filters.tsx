@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Filter, X } from "lucide-react";
+import { Funnel as Funnel, X } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 const MONTHS = [
@@ -40,9 +40,9 @@ export function ArchiveFilters({
     <div className="glass rounded-3xl p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
-          <Filter className="h-3.5 w-3.5" /> Filters
+          <Funnel className="h-3.5 w-3.5" /> Filters
           {activeCount > 0 && (
-            <span className="rounded-full bg-foreground px-1.5 py-0.5 font-mono text-[10px] font-bold text-background">
+            <span className="rounded-full bg-foreground px-1.5 py-0.5 font-mono text-[10px] font-medium text-background">
               {activeCount}
             </span>
           )}
@@ -84,7 +84,7 @@ export function ArchiveFilters({
           onClick={() => update("winners", params.get("winners") === "1" ? null : "1")}
           aria-pressed={params.get("winners") === "1"}
           className={cn(
-            "glass-btn rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+            "glass-btn rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
             params.get("winners") === "1"
               ? "border-foreground bg-foreground text-background"
               : "text-muted-foreground hover:text-foreground"
@@ -97,7 +97,7 @@ export function ArchiveFilters({
           <button
             type="button"
             onClick={() => router.push("/archive")}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-subtle transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium text-subtle transition-colors hover:text-foreground"
           >
             <X className="h-3.5 w-3.5" /> Clear
           </button>
@@ -131,7 +131,7 @@ function PillSelect({
         onChange={(e) => onChange(e.target.value)}
         aria-label={placeholder}
         className={cn(
-          "glass-btn appearance-none rounded-full py-1.5 pl-3.5 pr-8 text-xs font-semibold outline-none",
+          "glass-btn appearance-none rounded-full py-1.5 pl-3.5 pr-8 text-xs font-medium outline-none",
           value ? "text-foreground" : "text-muted-foreground"
         )}
       >

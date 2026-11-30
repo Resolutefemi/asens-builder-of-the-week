@@ -3,19 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import {
-  BadgeCheck,
-  Camera,
-  CheckCircle2,
-  IdCard,
-  Loader2,
-  Lock,
-  RefreshCcw,
-  ScanLine,
-  ShieldCheck,
-  Upload,
-  XCircle,
-} from "lucide-react";
+import { SealCheck as SealCheck, Camera, CheckCircle as CheckCircle, IdentificationCard as IdentificationCard, CircleNotch as CircleNotch, Lock, ArrowsClockwise as ArrowsClockwise, Scan, ShieldCheck, UploadSimple as UploadSimple, XCircle } from "@phosphor-icons/react/ssr";
 import { LogoMark } from "./logo";
 import { cn } from "@/lib/utils";
 import { compressImage } from "@/lib/client-image";
@@ -144,8 +132,8 @@ export function VerifyClient({
     return (
       <div className="mx-auto max-w-lg px-4 py-16 sm:py-24">
         <div className="glass rounded-3xl p-8 text-center">
-          <CheckCircle2 className="mx-auto h-10 w-10" />
-          <h1 className="mt-4 text-xl font-bold tracking-tight">You&apos;re verified</h1>
+          <CheckCircle className="mx-auto h-10 w-10" />
+          <h1 className="font-display mt-4 text-xl font-medium tracking-tight">You&apos;re verified</h1>
           <p className="mt-2 font-mono text-sm text-muted-foreground">
             {viewerName} · {viewerMatric}
           </p>
@@ -156,13 +144,13 @@ export function VerifyClient({
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <Link
               href="/submit"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
             >
               Submit a build
             </Link>
             <Link
               href="/settings"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-border-strong"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:border-border-strong"
             >
               Profile settings
             </Link>
@@ -178,7 +166,7 @@ export function VerifyClient({
     <div className="mx-auto max-w-lg px-4 py-12 sm:py-16">
       <div className="text-center">
         <LogoMark size={56} className="mx-auto" />
-        <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+        <h1 className="font-display mt-4 text-2xl font-medium tracking-tight sm:text-3xl">
           One-step ID verification
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -215,7 +203,7 @@ export function VerifyClient({
             )}
           >
             <Camera className="h-5 w-5" />
-            <span className="text-sm font-semibold">Snap with camera</span>
+            <span className="text-sm font-medium">Snap with camera</span>
             <span className="font-mono text-[10px] uppercase tracking-wider text-subtle">
               rear camera preferred
             </span>
@@ -233,8 +221,8 @@ export function VerifyClient({
                 : "border-border bg-card hover:border-border-strong"
             )}
           >
-            <Upload className="h-5 w-5" />
-            <span className="text-sm font-semibold">Upload a photo</span>
+            <UploadSimple className="h-5 w-5" />
+            <span className="text-sm font-medium">Upload a photo</span>
             <span className="font-mono text-[10px] uppercase tracking-wider text-subtle">
               png or jpg
             </span>
@@ -265,22 +253,22 @@ export function VerifyClient({
         <div className="glass mt-6 rounded-3xl p-4 rise">
           <div className="relative overflow-hidden rounded-2xl border border-border bg-muted">
             <img src={preview} alt="Student ID card preview" className="max-h-72 w-full object-contain" />
-            <ScanLine className="pointer-events-none absolute inset-0 m-auto h-10 w-10 text-foreground/30" />
+            <Scan className="pointer-events-none absolute inset-0 m-auto h-10 w-10 text-foreground/30" />
           </div>
           <div className="mt-4 flex items-center gap-2">
             <button
               type="button"
               onClick={verify}
               disabled={verifying}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-70"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-70"
             >
               {verifying ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Reading the card...
+                  <CircleNotch className="h-4 w-4 animate-spin" /> Reading the card...
                 </>
               ) : (
                 <>
-                  <IdCard className="h-4 w-4" /> Verify this card
+                  <IdentificationCard className="h-4 w-4" /> Verify this card
                 </>
               )}
             </button>
@@ -295,7 +283,7 @@ export function VerifyClient({
               aria-label="Choose a different photo"
               className="rounded-full border border-border p-3 text-muted-foreground transition-colors hover:text-foreground"
             >
-              <RefreshCcw className="h-4 w-4" />
+              <ArrowsClockwise className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -307,7 +295,7 @@ export function VerifyClient({
           <div className="flex items-start gap-2.5">
             <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
             <div>
-              <p className="text-sm font-bold">Verification failed</p>
+              <p className="text-sm font-medium">Verification failed</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {result.reason}
               </p>
@@ -323,9 +311,9 @@ export function VerifyClient({
       {accepted && edited && (
         <div className="glass mt-5 rounded-3xl p-5 rise">
           <div className="flex items-center gap-2.5">
-            <BadgeCheck className="h-5 w-5" />
+            <SealCheck className="h-5 w-5" />
             <div>
-              <p className="text-sm font-bold">Card verified</p>
+              <p className="text-sm font-medium">Card verified</p>
               <p className="font-mono text-[11px] text-subtle">
                 {result.provider === "gemini"
                   ? "Vision analysis"
@@ -378,11 +366,11 @@ export function VerifyClient({
             type="button"
             onClick={complete}
             disabled={completing || Boolean(matricError) || edited.fullName.trim().length < 3}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-60"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-60"
           >
             {completing ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Opening the launchpad...
+                <CircleNotch className="h-4 w-4 animate-spin" /> Opening the launchpad...
               </>
             ) : result.returningStudent ? (
               <>
@@ -390,7 +378,7 @@ export function VerifyClient({
               </>
             ) : (
               <>
-                <CheckCircle2 className="h-4 w-4" /> Enter the launchpad
+                <CheckCircle className="h-4 w-4" /> Enter the launchpad
               </>
             )}
           </button>

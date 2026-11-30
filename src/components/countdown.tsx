@@ -53,7 +53,7 @@ export function Countdown({
         {cells.map(([label, value], i) => (
           <div key={label} className="flex items-center gap-2 sm:gap-3">
             <div className="glass flex min-w-[62px] flex-col items-center rounded-2xl px-3 py-2.5 sm:min-w-[74px] sm:px-4">
-              <span className="font-mono text-xl font-bold tabular-nums leading-none sm:text-2xl">
+              <span className="font-mono text-xl font-medium tabular-nums leading-none sm:text-2xl">
                 {left ? String(value).padStart(2, "0") : "--"}
               </span>
               <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-subtle">

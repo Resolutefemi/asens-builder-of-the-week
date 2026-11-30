@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Loader2, X } from "lucide-react";
+import { CheckCircle as CheckCircle, CircleNotch as CircleNotch, X } from "@phosphor-icons/react/ssr";
 import { Avatar } from "./avatar";
 import { cn } from "@/lib/utils";
 import { uploadImage } from "@/lib/client-image";
@@ -118,7 +118,7 @@ export function ProfileForm({ student }: { student: StudentProp }) {
     <div className="flex flex-col gap-5">
       {/* Identity */}
       <div className="glass rounded-3xl p-5 sm:p-6">
-        <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
           Identity (from your verified ID card)
         </h2>
         <div className="mt-4 flex items-center gap-4">
@@ -137,7 +137,7 @@ export function ProfileForm({ student }: { student: StudentProp }) {
             <input type="file" accept="image/*" onChange={onAvatar} className="hidden" aria-label="Upload profile photo" />
           </label>
           <div className="leading-tight">
-            <p className="text-base font-bold">{student.fullName}</p>
+            <p className="text-base font-medium">{student.fullName}</p>
             <p className="mt-1 font-mono text-xs text-muted-foreground">
               {student.matricNumber}
             </p>
@@ -150,7 +150,7 @@ export function ProfileForm({ student }: { student: StudentProp }) {
 
       {/* Details */}
       <div className="glass rounded-3xl p-5 sm:p-6">
-        <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
           Academic & bio
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -229,7 +229,7 @@ export function ProfileForm({ student }: { student: StudentProp }) {
 
       {/* Links */}
       <div className="glass rounded-3xl p-5 sm:p-6">
-        <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
           Links & GitHub
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -280,7 +280,7 @@ export function ProfileForm({ student }: { student: StudentProp }) {
               <button
                 type="button"
                 onClick={verifyGithub}
-                className="glass-btn shrink-0 rounded-full px-4 text-sm font-semibold"
+                className="glass-btn shrink-0 rounded-full px-4 text-sm font-medium"
               >
                 Verify
               </button>
@@ -301,7 +301,7 @@ export function ProfileForm({ student }: { student: StudentProp }) {
             error ? "text-red-500" : "text-foreground"
           )}
         >
-          {message && <CheckCircle2 className="mr-1.5 inline h-4 w-4" />}
+          {message && <CheckCircle className="mr-1.5 inline h-4 w-4" />}
           {message || error}
         </p>
       )}
@@ -310,9 +310,9 @@ export function ProfileForm({ student }: { student: StudentProp }) {
         type="button"
         onClick={save}
         disabled={saving}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-70 sm:w-auto sm:self-start"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-70 sm:w-auto sm:self-start"
       >
-        {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+        {saving && <CircleNotch className="h-4 w-4 animate-spin" />}
         Save profile
       </button>
     </div>
