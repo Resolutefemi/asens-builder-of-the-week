@@ -64,17 +64,26 @@ Ambient radial gradients are painted behind the page (`body::before`) so the gla
 cp .env.example .env        # fill in Neon URL, AUTH_SECRET, CRON_SECRET, ADMIN_MATRICS
 npm install
 npm run db:push             # prisma schema push (scripts/db-push.ts)
-npm run db:seed             # seed: 1 active week + 2 archived weeks + demo students
 npm run dev
 ```
 
-The seed creates 28 verified students with SEN matric numbers, realistic FUTA-flavoured projects (CoursePadi, ShuttlePing, SenPay, …), votes, comments, two archived weeks with winners, and an admin account. To test ID verification locally, generate a synthetic student card:
+**Real-data mode (production posture):** the database starts completely empty — no students, no projects. The first page load lazily creates the current week's ACTIVE cycle (Monday 00:00 WAT → Monday 00:00 WAT), and accounts exist only after a real FUTA student ID card is verified. Directorate admins self-register by verifying with a matric listed in `ADMIN_MATRICS`.
+
+To reset a database back to this clean state at any time:
+
+```bash
+npm run db:wipe             # removes all students/projects/votes/comments/media, recreates the active week
+```
+
+To test ID verification locally, generate a synthetic student card:
 
 ```bash
 python3 scripts/make_test_id.py   # writes /tmp/test_id_card.png — matric SEN/21/4102
 ```
 
 Then open `/verify`, upload the card, and you are signed in as its owner.
+
+**Optional demo dataset (local exploration only):** `npm run db:seed` loads 28 verified students, realistic FUTA-flavoured projects, votes, comments and two archived weeks — useful to see the podium filled. Never seed a production database; `npm run db:wipe` clears it.
 
 ### End-to-end smoke test
 
@@ -92,7 +101,7 @@ Skips the card-OCR checks if `/tmp/test_id_card.png` is absent. Requires the env
 | `POST /api/auth/complete` | Exchange grant for signed session cookie |
 | `POST /api/auth/logout` | Clear session |
 | `GET /api/me` · `PATCH /api/me` | Current student / update profile (level, bio, github) |
-| `GET /api/projects?cycle=active` | Ranked projects for a cycle |
+| `GET /api/projects?cycle=active` | Ranked projects for the active (or any) cycle — public JSON |
 | `POST /api/projects` | Submit this week's project (one per week) |
 | `POST /api/projects/:id/vote` | Toggle upvote (auth, not own, cycle active) |
 | `GET/POST /api/projects/:id/comments` | Feedback thread |

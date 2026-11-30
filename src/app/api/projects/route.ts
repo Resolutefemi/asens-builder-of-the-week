@@ -6,6 +6,58 @@ import { isValidHttpUrl, slugify, randomSuffix } from "@/lib/utils";
 
 export const runtime = "nodejs";
 
+/**
+ * GET /api/projects?cycle=active|<cycleId>
+ * Ranked projects for a cycle (public read, mirrors the ranked feed).
+ */
+export async function GET(req: NextRequest) {
+  const requested = req.nextUrl.searchParams.get("cycle") ?? "active";
+  let cycle = requested === "active"
+    ? await getActiveCycle()
+    : await db.cycle.findUnique({ where: { id: requested } });
+  if (!cycle) {
+    return NextResponse.json({ error: "Cycle not found." }, { status: 404 });
+  }
+
+  const rows = await db.project.findMany({
+    where: { cycleId: cycle.id, disqualified: false },
+    orderBy: [{ votes: { _count: "desc" } }, { createdAt: "asc" }],
+    include: {
+      builder: {
+        select: { fullName: true, matricNumber: true, avatarMediaId: true },
+      },
+      _count: { select: { votes: true, comments: true } },
+    },
+  });
+
+  return NextResponse.json({
+    cycle: {
+      id: cycle.id,
+      weekNumber: cycle.weekNumber,
+      month: cycle.month,
+      year: cycle.year,
+      status: cycle.status,
+      endDate: cycle.endDate,
+    },
+    count: rows.length,
+    projects: rows.map((p, i) => ({
+      rank: i + 1,
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      tagline: p.tagline,
+      techStack: p.techStack,
+      demoUrl: p.demoUrl,
+      repoUrl: p.repoUrl,
+      thumbnailMediaId: p.thumbnailMediaId,
+      voteCount: p._count.votes,
+      commentCount: p._count.comments,
+      createdAt: p.createdAt,
+      builder: p.builder,
+    })),
+  });
+}
+
 export async function POST(req: NextRequest) {
   const student = await getCurrentStudent();
   if (!student) {
