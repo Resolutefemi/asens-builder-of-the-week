@@ -1,0 +1,161 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { CalendarDays, Crown, Download, ShieldAlert, Trophy } from "lucide-react";
+import { getCurrentStudent } from "@/lib/auth";
+import { getActiveCycle, cycleLabel, monthName } from "@/lib/cycles";
+import { db } from "@/lib/db";
+import { RolloverButton, DeleteProjectButton } from "@/components/admin-actions";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Directorate Admin" };
+
+export default async function AdminPage() {
+  const student = await getCurrentStudent();
+  if (!student) redirect("/verify");
+  if (!student.isAdmin) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-16 text-center sm:py-24">
+        <ShieldAlert className="mx-auto h-10 w-10 text-subtle" />
+        <h1 className="mt-4 text-2xl font-extrabold tracking-tight">
+          Directorate access only
+        </h1>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+          This console is restricted to the ASES FUTA Directorate. Admin
+          accounts are configured by matriculation number in the{" "}
+          <span className="font-mono">ADMIN_MATRICS</span> environment
+          variable.
+        </p>
+      </div>
+    );
+  }
+
+  const cycle = await getActiveCycle();
+  const activeProjects = await db.project.findMany({
+    where: { cycleId: cycle.id, disqualified: false },
+    include: { builder: { select: { fullName: true, matricNumber: true } }, votes: { select: { id: true } } },
+    orderBy: { createdAt: "asc" },
+  });
+  const archived = await db.cycle.findMany({
+    where: { status: "ARCHIVED" },
+    orderBy: { startDate: "desc" },
+    include: { winner: { include: { project: { select: { title: true } }, student: { select: { fullName: true } } } } },
+  });
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <div className="mb-8">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+          Directorate console
+        </p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Admin
+        </h1>
+      </div>
+
+      {/* Cycle control */}
+      <section className="glass rounded-3xl p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
+              <CalendarDays className="h-5 w-5" /> {cycleLabel(cycle)}
+            </h2>
+            <p className="mt-1.5 font-mono text-xs text-muted-foreground">
+              {new Date(cycle.startDate).toLocaleDateString("en-NG", { day: "numeric", month: "short" })} →{" "}
+              {new Date(cycle.endDate).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}{" "}
+              · {activeProjects.length} active {activeProjects.length === 1 ? "build" : "builds"}
+            </p>
+          </div>
+          <RolloverButton />
+        </div>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+          The cron job (<span className="font-mono">vercel.json</span>, Mondays 00:00
+          WAT) runs this automatically: voting locks, the #1 build is crowned
+          Builder of the Week, and the cycle moves to the archive. Use the
+          button only for manual adjustments.
+        </p>
+      </section>
+
+      {/* Moderation */}
+      <section className="mt-8">
+        <h2 className="mb-4 text-lg font-bold tracking-tight">
+          Moderate this week&apos;s submissions
+        </h2>
+        {activeProjects.length === 0 ? (
+          <p className="glass rounded-3xl border-dashed px-6 py-10 text-center text-sm text-muted-foreground">
+            No submissions to moderate yet.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {activeProjects.map((p) => (
+              <div
+                key={p.id}
+                className="glass glass-lift flex items-center gap-4 rounded-2xl p-4"
+              >
+                <div className="min-w-0 flex-1">
+                  <Link
+                    href={`/project/${p.slug}`}
+                    className="truncate text-sm font-bold transition-opacity hover:opacity-80"
+                  >
+                    {p.title}
+                  </Link>
+                  <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                    {p.builder.fullName} · {p.builder.matricNumber} ·{" "}
+                    {p.votes.length} {p.votes.length === 1 ? "vote" : "votes"}
+                  </p>
+                </div>
+                <DeleteProjectButton projectId={p.id} title={p.title} />
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Winner cards */}
+      <section className="mt-10">
+        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold tracking-tight">
+          <Crown className="h-5 w-5 text-gold" /> Builder of the Week cards
+        </h2>
+        {archived.length === 0 ? (
+          <p className="glass rounded-3xl border-dashed px-6 py-10 text-center text-sm text-muted-foreground">
+            No crowned winners yet. Cards become available once a week is
+            archived.
+          </p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {archived.map((c) => (
+              <div key={c.id} className="glass glass-lift flex items-center gap-4 rounded-2xl p-4">
+                <Trophy className="h-5 w-5 shrink-0 text-gold" />
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                    {monthName(c.month)} {c.year} · Week {c.weekNumber}
+                  </p>
+                  <p className="mt-0.5 truncate text-sm font-bold">
+                    {c.winner
+                      ? `${c.winner.student.fullName} — ${c.winner.project.title}`
+                      : "No winner recorded"}
+                  </p>
+                </div>
+                {c.winner && (
+                  <a
+                    href={`/api/winner-card/${c.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Download winner card PNG"
+                    title="Download winner card PNG"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-xs font-semibold transition-colors hover:border-border-strong"
+                  >
+                    <Download className="h-3.5 w-3.5" /> PNG
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="mt-4 text-xs text-muted-foreground">
+          Winner cards are 1200×675 PNGs with the department logo — ready to
+          share on departmental channels.
+        </p>
+      </section>
+    </div>
+  );
+}

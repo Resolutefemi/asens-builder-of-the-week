@@ -1,0 +1,263 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  CalendarDays,
+  ExternalLink,
+  Github,
+  Github as GithubIcon,
+} from "lucide-react";
+import { db } from "@/lib/db";
+import { getCurrentStudent } from "@/lib/auth";
+import { getActiveCycle } from "@/lib/cycles";
+import { cycleLabel } from "@/lib/cycles";
+import { levelLabel } from "@/lib/utils";
+import { Avatar } from "@/components/avatar";
+import { TechPills } from "@/components/tech-pills";
+import { UpvoteButton } from "@/components/upvote-button";
+import { CommentSection, type CommentItem } from "@/components/comment-section";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = await db.project.findUnique({
+    where: { slug },
+    select: { title: true, tagline: true },
+  });
+  return project
+    ? { title: `${project.title} — ${project.tagline}` }
+    : { title: "Project not found" };
+}
+
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const student = await getCurrentStudent();
+
+  const project = await db.project.findUnique({
+    where: { slug },
+    include: {
+      builder: {
+        select: {
+          id: true,
+          fullName: true,
+          matricNumber: true,
+          level: true,
+          bio: true,
+          avatarMediaId: true,
+          githubUsername: true,
+        },
+      },
+      cycle: true,
+      votes: { select: { studentId: true } },
+      comments: {
+        orderBy: { createdAt: "asc" },
+        include: {
+          student: {
+            select: {
+              fullName: true,
+              matricNumber: true,
+              level: true,
+              avatarMediaId: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!project || project.disqualified) notFound();
+
+  const active = await getActiveCycle();
+  const votingOpen =
+    project.cycleId === active.id &&
+    project.cycle.status === "ACTIVE" &&
+    new Date(project.cycle.endDate).getTime() > Date.now();
+
+  const gallery: string[] = [
+    ...(project.thumbnailMediaId ? [project.thumbnailMediaId] : []),
+    ...project.screenshotIds,
+  ];
+
+  const initialComments: CommentItem[] = project.comments.map((c) => ({
+    id: c.id,
+    body: c.body,
+    createdAt: c.createdAt.toISOString(),
+    student: c.student,
+  }));
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="h-4 w-4" /> Back to the launchpad
+      </Link>
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+        {/* Main column */}
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {project.title}
+            </h1>
+            <span className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              <CalendarDays className="h-3.5 w-3.5" />
+              {cycleLabel(project.cycle)}
+            </span>
+          </div>
+          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            {project.tagline}
+          </p>
+
+          {gallery.length > 0 ? (
+            <div className="mt-6 flex flex-col gap-3">
+              <div className="overflow-hidden rounded-3xl border border-border bg-muted">
+                { }
+                <img
+                  src={`/api/media/${gallery[0]}`}
+                  alt={`${project.title} screenshot`}
+                  className="max-h-[420px] w-full object-cover"
+                />
+              </div>
+              {gallery.length > 1 && (
+                <div className="grid grid-cols-3 gap-3">
+                  {gallery.slice(1).map((id) => (
+                    <div
+                      key={id}
+                      className="overflow-hidden rounded-2xl border border-border bg-muted"
+                    >
+                      { }
+                      <img
+                        src={`/api/media/${id}`}
+                        alt={`${project.title} screenshot`}
+                        className="h-24 w-full object-cover sm:h-32"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : null}
+
+          <div className="glass mt-8 rounded-3xl p-5 sm:p-6">
+            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              About this build
+            </h2>
+            <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed sm:text-[15px]">
+              {project.description}
+            </p>
+            {project.techStack.length > 0 && (
+              <>
+                <h3 className="mt-6 text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  Tech stack
+                </h3>
+                <TechPills tags={project.techStack} className="mt-3" max={12} />
+              </>
+            )}
+          </div>
+
+          <CommentSection
+            projectId={project.id}
+            initialComments={initialComments}
+            signedIn={Boolean(student)}
+          />
+        </div>
+
+        {/* Sidebar */}
+        <aside className="flex flex-col gap-5">
+          <div className="glass rounded-3xl p-5">
+            <div className="flex items-center justify-between gap-3">
+              <UpvoteButton
+                projectId={project.id}
+                initialCount={project.votes.length}
+                initialVoted={student ? project.votes.some((v) => v.studentId === student.id) : false}
+                signedIn={Boolean(student)}
+                isOwn={student ? student.id === project.builder.id : false}
+                votingOpen={votingOpen}
+              />
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
+                {votingOpen ? "Voting open" : "Voting locked"}
+              </span>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-2.5">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+                >
+                  <ExternalLink className="h-4 w-4" /> Live demo
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-btn inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+                >
+                  <Github className="h-4 w-4" /> Source code
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="glass rounded-3xl p-5">
+            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              The builder
+            </h2>
+            <Link
+              href={`/builder/${project.builder.matricNumber.replaceAll("/", "-")}`}
+              className="mt-4 flex items-center gap-3.5 transition-opacity hover:opacity-85"
+            >
+              <Avatar
+                mediaId={project.builder.avatarMediaId}
+                name={project.builder.fullName}
+                className="h-12 w-12 text-base"
+              />
+              <div className="min-w-0 leading-tight">
+                <p className="truncate text-sm font-bold">{project.builder.fullName}</p>
+                <p className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                  <BadgeCheck className="h-3.5 w-3.5" /> {project.builder.matricNumber}
+                </p>
+                {project.builder.level && (
+                  <p className="mt-0.5 text-xs text-subtle">
+                    {levelLabel(project.builder.level)}
+                  </p>
+                )}
+              </div>
+            </Link>
+            {project.builder.bio && (
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {project.builder.bio}
+              </p>
+            )}
+            {project.builder.githubUsername && (
+              <a
+                href={`https://github.com/${project.builder.githubUsername}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <GithubIcon className="h-4 w-4" /> @{project.builder.githubUsername}
+              </a>
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

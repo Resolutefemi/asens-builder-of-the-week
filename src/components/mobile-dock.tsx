@@ -1,0 +1,72 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Archive, Home, Plus, User } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type ViewerProp = {
+  id: string;
+  fullName: string;
+  matricNumber: string;
+  isAdmin: boolean;
+  avatarMediaId: string | null;
+} | null;
+
+export function MobileDock({ viewer }: { viewer: ViewerProp }) {
+  const pathname = usePathname();
+  const profileHref = viewer
+    ? `/builder/${viewer.matricNumber.replaceAll("/", "-")}`
+    : "/verify";
+
+  const items = [
+    { href: "/", label: "Home", icon: Home },
+    { href: "/archive", label: "Archive", icon: Archive },
+    { href: "/submit", label: "Submit", icon: Plus, accent: true },
+    { href: profileHref, label: viewer ? "Profile" : "Verify", icon: User },
+  ];
+
+  return (
+    <nav
+      className="dock flex items-center gap-1 px-2 py-2 sm:bottom-6"
+      aria-label="Dock"
+    >
+      {items.map((item) => {
+        const active =
+          item.href === "/"
+            ? pathname === "/"
+            : pathname.startsWith(item.href);
+        const Icon = item.icon;
+        if (item.accent) {
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-label="Submit this week's project"
+              className="mx-1 flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background shadow-lg transition-transform hover:scale-105 active:scale-95"
+            >
+              <Icon className="h-5 w-5" strokeWidth={2.4} />
+            </Link>
+          );
+        }
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-label={item.label}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "flex h-11 w-12 flex-col items-center justify-center gap-0.5 rounded-full text-subtle transition-colors",
+              active ? "text-foreground" : "hover:text-foreground"
+            )}
+          >
+            <Icon className="h-[18px] w-[18px]" />
+            <span className="hidden text-[10px] font-medium sm:block">
+              {item.label}
+            </span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

@@ -1,0 +1,141 @@
+// ASES FUTA · Builder of the Week — data model
+// Postgres (Neon) · Prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum CycleStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+// ── Students ────────────────────────────────────────────────
+// Identity = verified matriculation number (SEN/XX/XXXX).
+// No passwords: accounts are created through ID-card verification.
+model Student {
+  id             String        @id @default(cuid())
+  matricNumber   String        @unique
+  fullName       String
+  level          String?
+  bio            String?
+  avatarMediaId  String?
+  githubUsername String?       @unique
+  portfolioUrl   String?
+  twitterUrl     String?
+  linkedinUrl    String?
+  techStack      String[]      @default([])
+  isAdmin        Boolean       @default(false)
+  idCardHash     String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  projects Project[]
+  votes    Vote[]
+  comments Comment[]
+  wins     WinnerBadge[]
+}
+
+// ── Weekly cycles ───────────────────────────────────────────
+// One cycle per week: Monday 00:00 WAT → next Monday 00:00 WAT.
+model Cycle {
+  id         String      @id @default(cuid())
+  weekNumber Int // ISO week number of startDate
+  month      Int
+  year       Int
+  startDate  DateTime    @unique
+  endDate    DateTime    @unique
+  status     CycleStatus @default(ACTIVE)
+
+  projects Project[]
+  winner   WinnerBadge?
+}
+
+// ── Projects ────────────────────────────────────────────────
+model Project {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  tagline          String
+  description      String
+  techStack        String[] @default([])
+  demoUrl          String?
+  repoUrl          String?
+  thumbnailMediaId String?
+  screenshotIds    String[] @default([])
+  disqualified     Boolean  @default(false)
+  builderId        String
+  cycleId          String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  builder  Student   @relation(fields: [builderId], references: [id], onDelete: Cascade)
+  cycle    Cycle     @relation(fields: [cycleId], references: [id])
+  votes    Vote[]
+  comments Comment[]
+  win      WinnerBadge?
+
+  @@unique([builderId, cycleId]) // one launch per builder per week
+  @@index([cycleId, disqualified])
+  @@index([builderId])
+}
+
+// ── Votes ───────────────────────────────────────────────────
+// Strictly one upvote per student per project (toggle endpoint).
+model Vote {
+  id        String   @id @default(cuid())
+  studentId String
+  projectId String
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, projectId])
+  @@index([projectId])
+}
+
+// ── Comments ────────────────────────────────────────────────
+model Comment {
+  id        String   @id @default(cuid())
+  body      String
+  studentId String
+  projectId String
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+// ── Winner badges ───────────────────────────────────────────
+// Crowned when a cycle is archived by the weekly rollover.
+model WinnerBadge {
+  id        String   @id @default(cuid())
+  cycleId   String   @unique
+  studentId String
+  projectId String   @unique
+  awardedAt DateTime @default(now())
+
+  cycle   Cycle   @relation(fields: [cycleId], references: [id])
+  student Student @relation(fields: [studentId], references: [id])
+  project Project @relation(fields: [projectId], references: [id])
+}
+
+// ── Media ───────────────────────────────────────────────────
+// Avatars, thumbnails and screenshots stored as bytes (zero-cost).
+// Swap for Cloudflare R2 / Supabase Storage by replacing lib/media.ts.
+model Media {
+  id        String   @id @default(cuid())
+  kind      String // avatar | thumbnail | screenshot
+  mime      String
+  bytes     Bytes
+  createdAt DateTime @default(now())
+}

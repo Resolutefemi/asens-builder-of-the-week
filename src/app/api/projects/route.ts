@@ -1,0 +1,100 @@
+import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/lib/db";
+import { getCurrentStudent } from "@/lib/auth";
+import { getActiveCycle } from "@/lib/cycles";
+import { isValidHttpUrl, slugify, randomSuffix } from "@/lib/utils";
+
+export const runtime = "nodejs";
+
+export async function POST(req: NextRequest) {
+  const student = await getCurrentStudent();
+  if (!student) {
+    return NextResponse.json({ error: "Verify your student ID to submit a project." }, { status: 401 });
+  }
+
+  const now = new Date();
+  const active = await getActiveCycle();
+  const cycle = await db.cycle.findUnique({ where: { id: active.id } });
+  if (!cycle || cycle.status !== "ACTIVE" || cycle.endDate.getTime() <= now.getTime()) {
+    return NextResponse.json({ error: "Submissions are closed for this week." }, { status: 403 });
+  }
+
+  const existing = await db.project.findUnique({
+    where: { builderId_cycleId: { builderId: student.id, cycleId: cycle.id } },
+    select: { slug: true },
+  });
+  if (existing) {
+    return NextResponse.json(
+      { error: "You have already launched this week. Edit your project from your profile.", slug: existing.slug },
+      { status: 409 }
+    );
+  }
+
+  const body = (await req.json()) as Record<string, unknown>;
+  const title = typeof body.title === "string" ? body.title.trim() : "";
+  const tagline = typeof body.tagline === "string" ? body.tagline.trim() : "";
+  const description = typeof body.description === "string" ? body.description.trim() : "";
+  const demoUrl = typeof body.demoUrl === "string" ? body.demoUrl.trim() : "";
+  const repoUrl = typeof body.repoUrl === "string" ? body.repoUrl.trim() : "";
+  const thumbnailMediaId = typeof body.thumbnailMediaId === "string" ? body.thumbnailMediaId : "";
+  const screenshotIds = Array.isArray(body.screenshotIds)
+    ? body.screenshotIds.filter((s): s is string => typeof s === "string").slice(0, 4)
+    : [];
+  const techStack = Array.isArray(body.techStack)
+    ? body.techStack.filter((t): t is string => typeof t === "string").map((t) => t.trim()).filter(Boolean).slice(0, 8)
+    : [];
+
+  if (title.length < 3 || title.length > 80) {
+    return NextResponse.json({ error: "Title must be 3-80 characters." }, { status: 400 });
+  }
+  if (tagline.length < 5 || tagline.length > 120) {
+    return NextResponse.json({ error: "Tagline must be 5-120 characters." }, { status: 400 });
+  }
+  if (description.length < 30 || description.length > 4000) {
+    return NextResponse.json({ error: "Description must be 30-4000 characters." }, { status: 400 });
+  }
+  if (demoUrl && !isValidHttpUrl(demoUrl)) {
+    return NextResponse.json({ error: "Demo link must be a valid http(s) URL." }, { status: 400 });
+  }
+  if (repoUrl && !isValidHttpUrl(repoUrl)) {
+    return NextResponse.json({ error: "Repository link must be a valid http(s) URL." }, { status: 400 });
+  }
+  if (techStack.some((t) => t.length > 24)) {
+    return NextResponse.json({ error: "Tech tags must be 24 characters or fewer." }, { status: 400 });
+  }
+  if (thumbnailMediaId) {
+    const media = await db.media.findUnique({ where: { id: thumbnailMediaId }, select: { id: true } });
+    if (!media) return NextResponse.json({ error: "Thumbnail not found." }, { status: 400 });
+  }
+  if (screenshotIds.length > 0) {
+    const count = await db.media.count({ where: { id: { in: screenshotIds } } });
+    if (count !== screenshotIds.length) {
+      return NextResponse.json({ error: "One or more screenshots not found." }, { status: 400 });
+    }
+  }
+
+  let slug = `${slugify(title) || "project"}-${randomSuffix()}`;
+  for (let i = 0; i < 5; i += 1) {
+    const clash = await db.project.findUnique({ where: { slug }, select: { id: true } });
+    if (!clash) break;
+    slug = `${slugify(title) || "project"}-${randomSuffix()}`;
+  }
+
+  const project = await db.project.create({
+    data: {
+      slug,
+      title,
+      tagline,
+      description,
+      techStack,
+      demoUrl: demoUrl || null,
+      repoUrl: repoUrl || null,
+      thumbnailMediaId: thumbnailMediaId || null,
+      screenshotIds,
+      builderId: student.id,
+      cycleId: cycle.id,
+    },
+  });
+
+  return NextResponse.json({ ok: true, slug: project.slug, id: project.id });
+}
