@@ -15,14 +15,7 @@ export function Hero({
 }) {
   return (
     <section className="hero-grid border-b border-border">
-      <div className="mx-auto flex max-w-3xl flex-col items-center px-4 pb-16 pt-14 text-center sm:px-6 sm:pb-20 sm:pt-20">
-        <p className="glass mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-medium text-muted-foreground">
-          <span className="live-dot inline-block h-1.5 w-1.5 rounded-full bg-foreground" />
-          <span className="font-mono uppercase tracking-[0.18em]">
-            ASES FUTA · Builder of the Week
-          </span>
-        </p>
-
+      <div className="mx-auto flex max-w-3xl flex-col items-center px-4 pb-16 pt-16 text-center sm:px-6 sm:pb-20 sm:pt-24">
         <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
           Ship your build.
           <br />

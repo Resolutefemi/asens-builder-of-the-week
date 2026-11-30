@@ -63,7 +63,7 @@ export function WinnerCardTemplate({
             h("div", {
               color: "#FFFFFF", fontSize: "22px", fontWeight: 700, letterSpacing: "4px",
               textTransform: "uppercase",
-            }, "ASES FUTA"),
+            }, "ASENS FUTA"),
             h("div", { color: "#A1A1AA", fontSize: "15px", letterSpacing: "2px" },
               "Association of Software Engineering Students"),
           ]),
@@ -130,7 +130,7 @@ export function WinnerCardTemplate({
         h("div", { color: "#71717A", fontSize: "16px", letterSpacing: "2px" },
           "Department of Software Engineering \u00B7 FUTA Chapter"),
         h("div", { color: "#F0D57A", fontSize: "16px", fontWeight: 700, letterSpacing: "3px" },
-          "ases-showcase"),
+          "asens-showcase"),
       ]),
     ]
   );

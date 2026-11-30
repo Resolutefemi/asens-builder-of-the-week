@@ -20,11 +20,11 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ASES FUTA · Builder of the Week",
-    template: "%s · ASES FUTA",
+    default: "ASENS FUTA · Builder of the Week",
+    template: "%s · ASENS FUTA",
   },
   description:
-    "The official launchpad and showcase of the Association of Software Engineering Students, FUTA Chapter. Ship your build, claim the week.",
+    "The official launchpad and showcase of ASENS, FUTA Chapter. Ship your build, claim the week.",
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem('asens-theme')||'dark';var d=t!=='light';document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');}})();`;
@@ -45,10 +45,14 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
+      <body
+        className={`${inter.variable} ${jetbrains.variable} font-sans min-h-screen flex flex-col`}
+      >
+        {/* Theme boot: runs synchronously before first paint to avoid a flash */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Liquid-glass lens: fractal displacement used by .glass-strong
-            and .dock via backdrop-filter to refract the backdrop at the rim */}
+        {/* Liquid-glass lenses: fractal displacement used via backdrop-filter.
+            #liquid-lens — strong refraction for .glass-strong and .dock rims.
+            #liquid-lens-soft — gentle refraction for regular .glass surfaces. */}
         <svg aria-hidden focusable="false" className="absolute h-0 w-0">
           <filter id="liquid-lens" x="-20%" y="-20%" width="140%" height="140%">
             <feTurbulence
@@ -67,11 +71,24 @@ export default async function RootLayout({
               yChannelSelector="G"
             />
           </filter>
+          <filter id="liquid-lens-soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.012 0.016"
+              numOctaves="2"
+              seed="11"
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="1.2" result="warp" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="warp"
+              scale="14"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
         </svg>
-      </head>
-      <body
-        className={`${inter.variable} ${jetbrains.variable} font-sans min-h-screen flex flex-col`}
-      >
         <SiteHeader viewer={viewer} />
         <main className="flex-1 pb-24">{children}</main>
         <SiteFooter />

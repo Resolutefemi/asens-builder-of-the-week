@@ -20,7 +20,7 @@ export default async function AdminPage() {
           Directorate access only
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-          This console is restricted to the ASES FUTA Directorate. Admin
+          This console is restricted to the ASENS FUTA Directorate. Admin
           accounts are configured by matriculation number in the{" "}
           <span className="font-mono">ADMIN_MATRICS</span> environment
           variable.

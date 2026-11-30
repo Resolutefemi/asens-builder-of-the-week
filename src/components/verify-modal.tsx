@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Camera, IdCard, Upload, X, ShieldCheck } from "lucide-react";
 import { LogoMark } from "./logo";
@@ -32,13 +33,14 @@ export function VerifyModalTrigger({
           label
         )}
       </button>
-      {open && (
-        <div
-          className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Verify student ID"
-        >
+      {open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Verify student ID"
+          >
           <button
             type="button"
             aria-label="Close"
@@ -52,7 +54,7 @@ export function VerifyModalTrigger({
                 <div className="leading-tight">
                   <p className="text-sm font-bold">Student ID verification</p>
                   <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                    ASES FUTA members only
+                    ASENS FUTA members only
                   </p>
                 </div>
               </div>
@@ -109,7 +111,8 @@ export function VerifyModalTrigger({
               Matric must match SEN/XX/XXXX
             </p>
           </div>
-        </div>
+        </div>,
+          document.body
       )}
     </>
   );

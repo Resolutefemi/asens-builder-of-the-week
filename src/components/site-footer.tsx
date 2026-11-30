@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div className="flex items-center gap-3">
           <LogoMark size={40} />
           <div className="leading-tight">
-            <p className="text-sm font-bold">ASES FUTA</p>
+            <p className="text-sm font-bold">ASENS FUTA</p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Association of Software Engineering Students · FUTA Chapter
             </p>

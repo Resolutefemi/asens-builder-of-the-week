@@ -16,7 +16,7 @@ export async function fetchGitHubProfile(
 
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "ases-showcase",
+    "User-Agent": "asens-showcase",
   };
   if (process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
