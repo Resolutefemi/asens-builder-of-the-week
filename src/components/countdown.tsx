@@ -20,9 +20,11 @@ function remainingFrom(iso: string): Remaining {
 export function Countdown({
   endDate,
   cycleLabel,
+  variant = "compact",
 }: {
   endDate: string;
   cycleLabel: string;
+  variant?: "compact" | "inline";
 }) {
   const [left, setLeft] = useState<Remaining>(null);
 
@@ -36,6 +38,20 @@ export function Countdown({
     };
   }, [endDate]);
 
+  if (variant === "inline") {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return (
+      <p
+        aria-label={`Time remaining in ${cycleLabel}`}
+        className="text-xs text-muted-foreground tabular-nums"
+      >
+        {left === null
+          ? "Voting window closed"
+          : `Voting closes in ${left.d}d ${pad(left.h)}h ${pad(left.m)}m`}
+      </p>
+    );
+  }
+
   const cells: Array<[string, number]> = [
     ["Days", left?.d ?? 0],
     ["Hours", left?.h ?? 0],
@@ -45,22 +61,22 @@ export function Countdown({
 
   return (
     <div aria-label={`Time remaining in ${cycleLabel}`}>
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+      <p className="text-[11px] uppercase tracking-[0.2em] text-subtle">
         {left === null ? "Voting window" : "Voting closes in"}
       </p>
       <div className="mt-3 flex items-stretch justify-center gap-2 sm:gap-3">
         {cells.map(([label, value], i) => (
           <div key={label} className="flex items-center gap-2 sm:gap-3">
-            <div className="glass flex min-w-[62px] flex-col items-center rounded-2xl px-3 py-2.5 sm:min-w-[74px] sm:px-4">
-              <span className="font-mono text-xl font-medium tabular-nums leading-none sm:text-2xl">
+            <div className="flex min-w-[62px] flex-col items-center rounded-2xl border border-border bg-card px-3 py-2.5 sm:min-w-[74px] sm:px-4">
+              <span className="text-xl font-medium leading-none tabular-nums sm:text-2xl">
                 {left ? String(value).padStart(2, "0") : "--"}
               </span>
-              <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-subtle">
+              <span className="mt-1.5 text-[9px] uppercase tracking-[0.2em] text-subtle">
                 {label}
               </span>
             </div>
             {i < cells.length - 1 && (
-              <span className="font-mono text-lg text-subtle" aria-hidden>
+              <span className="text-lg text-subtle" aria-hidden>
                 :
               </span>
             )}

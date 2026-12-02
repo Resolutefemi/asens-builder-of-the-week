@@ -4,70 +4,123 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-subtle: var(--subtle);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-gold: var(--gold);
-  --color-silver: var(--silver);
-  --color-bronze: var(--bronze);
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), var(--font-body), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-subtle: hsl(var(--subtle));
+  --color-border: hsl(var(--border));
+  --color-border-strong: hsl(var(--border-strong));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-up: hsl(var(--up));
+  --color-down: hsl(var(--down));
+  --color-gold: hsl(var(--gold));
+  --color-silver: hsl(var(--silver));
+  --color-bronze: hsl(var(--bronze));
+  --font-sans: var(--font-aspekta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-aspekta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 6px);
 }
 
-/* Light theme (Modern Launchpad crisp daylight) */
+/* ==========================================================
+   Palette — lifted 1:1 from the reference site.
+   Cool slate greys, no hue accents. Light is the default.
+   ========================================================== */
 :root {
   --radius: 0.875rem;
-  --background: #f8fafc;
-  --foreground: #09090b;
-  --card-foreground: #09090b;
-  --card: #ffffff;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --subtle: #94a3b8;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --input: #e2e8f0;
-  --ring: #059669;
-  --accent: #059669;
-  --accent-foreground: #ffffff;
-  --gold: #b45309;
-  --silver: #64748b;
-  --bronze: #9a3412;
+
+  --background: 220 20% 97%;
+  --foreground: 220 30% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 30% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 30% 12%;
+
+  --muted: 220 18% 92%;
+  --muted-foreground: 220 14% 38%;
+  --subtle: 220 12% 40%;
+
+  --border: 220 16% 86%;
+  --border-strong: 220 16% 76%;
+  --input: 220 16% 86%;
+  --ring: 220 30% 12%;
+
+  --primary: 220 30% 12%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 18% 92%;
+  --secondary-foreground: 220 30% 12%;
+  --accent: 220 18% 89%;
+  --accent-foreground: 220 30% 12%;
+
+  --destructive: 357 70% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --up: 156 72% 25%;
+  --down: 357 70% 40%;
+
+  --gold: 40 57% 38%;
+  --silver: 218 11% 45%;
+  --bronze: 23 48% 40%;
+
+  --heading-start: 220 30% 12%;
+  --heading-end: 220 22% 24%;
+  --field-tone: 220 60% 85%;
 }
 
-/* Dark theme (Modern Launchpad obsidian) */
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card-foreground: #fafafa;
-  --card: #111114;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --subtle: #71717a;
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --input: #18181b;
-  --ring: #10b981;
-  --accent: #10b981;
-  --accent-foreground: #022c22;
-  --gold: #fbbf24;
-  --silver: #d4d4d8;
-  --bronze: #d97706;
+  --background: 220 43% 3%;
+  --foreground: 214 45% 97%;
+
+  --card: 218 31% 7%;
+  --card-foreground: 214 45% 97%;
+  --popover: 218 29% 8%;
+  --popover-foreground: 214 45% 97%;
+
+  --muted: 218 25% 12%;
+  --muted-foreground: 218 18% 70%;
+  --subtle: 218 14% 58%;
+
+  --border: 218 25% 12%;
+  --border-strong: 218 22% 18%;
+  --input: 218 25% 12%;
+  --ring: 214 45% 97%;
+
+  --primary: 214 45% 97%;
+  --primary-foreground: 220 43% 3%;
+  --secondary: 218 25% 12%;
+  --secondary-foreground: 214 45% 97%;
+  --accent: 218 25% 14%;
+  --accent-foreground: 214 45% 97%;
+
+  --destructive: 357 82% 66%;
+  --destructive-foreground: 214 45% 97%;
+  --up: 156 58% 59%;
+  --down: 357 82% 66%;
+
+  --gold: 44 55% 65%;
+  --silver: 218 13% 77%;
+  --bronze: 25 47% 64%;
+
+  --heading-start: 0 0% 100%;
+  --heading-end: 214 30% 80%;
+  --field-tone: 220 25% 18%;
 }
 
 @layer base {
@@ -80,111 +133,348 @@
   body {
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    letter-spacing: -0.006em;
   }
   ::selection {
-    background: var(--foreground);
-    color: var(--background);
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
 }
 
 @layer components {
-  /* ==========================================================
-     Surface system - flat, opaque cards.
-     The backdrop blurs and the SVG displacement lens are gone: they
-     repainted the whole viewport on every scroll frame, which is what
-     made the site crawl on phones.
-     ========================================================== */
+  /* Page shell — single narrow centred column, like the reference */
+  .page-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 48rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
 
+  /* Full-bleed ambient wash behind everything */
+  .app-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 55% at 50% -14%, hsl(0 0% 100% / 0.9), transparent 72%),
+      linear-gradient(to top, hsl(220 30% 70% / 0.07), transparent 55%),
+      hsl(var(--background));
+  }
+  .dark .app-backdrop {
+    background:
+      radial-gradient(120% 55% at 50% -14%, hsl(0 0% 100% / 0.15) 0%, hsl(0 0% 100% / 0.05) 38%, transparent 72%),
+      radial-gradient(60% 40% at 50% 0%, hsl(214 60% 92% / 0.06) 0%, transparent 70%),
+      linear-gradient(to top, hsl(214 45% 97% / 0.06) 0%, hsl(214 45% 97% / 0.02) 26%, transparent 55%),
+      hsl(var(--background));
+  }
+
+  /* Headline fade: solid at the top, thinning to 62% at the baseline */
+  .text-gradient {
+    background: linear-gradient(180deg, hsl(var(--heading-start)) 25%, hsl(var(--heading-end) / 0.62));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---- Surfaces ------------------------------------------------ */
   .glass,
   .glass-strong {
     position: relative;
-    isolation: isolate;
-    border: 1px solid var(--border);
-    background: var(--card);
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    border-radius: var(--radius);
   }
-  .glass > *,
-  .glass-strong > * {
-    position: relative;
-    z-index: 1;
-  }
-  :root:not(.dark) .glass,
-  :root:not(.dark) .glass-strong {
-    border-color: var(--border);
-    background: var(--card);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  }
-
-  /* Floating chrome: a step deeper than a plain card */
   .glass-strong {
-    background: rgba(17, 17, 20, 0.92);
+    background: hsl(var(--card) / 0.92);
     backdrop-filter: blur(12px);
-    box-shadow: 0 14px 34px -26px rgba(0, 0, 0, 0.85);
-  }
-  :root:not(.dark) .glass-strong {
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 14px 32px -26px rgba(15, 23, 42, 0.14);
   }
 
-  /* Hover: a hair of lift, transform only */
   .glass-lift {
     transition:
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.35s ease;
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease,
+      border-color 0.3s ease;
   }
   .glass-lift:hover {
     transform: translateY(-1px);
-    border-color: rgba(255, 255, 255, 0.28);
-  }
-  :root:not(.dark) .glass-lift:hover {
-    border-color: rgba(10, 10, 10, 0.18);
+    border-color: hsl(var(--border-strong));
   }
 
-  /* Glass button (secondary CTA, chips, icon buttons) */
-  .glass-btn {
+  /* Header / control pills */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card) / 0.55);
+    color: hsl(var(--foreground));
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     transition:
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      background 0.25s ease;
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .pill:hover {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border-strong));
+  }
+  .pill-quiet {
+    border-color: transparent;
+    background: transparent;
+    color: hsl(var(--muted-foreground));
+  }
+  .pill-quiet:hover {
+    background: hsl(var(--muted) / 0.7);
+    border-color: transparent;
+    color: hsl(var(--foreground));
+  }
+
+  /* Icon-only round button (theme toggle, row actions) */
+  .icon-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    width: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card) / 0.55);
+    color: hsl(var(--muted-foreground));
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .icon-pill:hover {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border-strong));
+    color: hsl(var(--foreground));
+  }
+
+  /* Primary CTA — dark pill in light, ringed dark pill in dark */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding: 0.25rem;
+    border-radius: 9999px;
+    background: linear-gradient(to bottom, hsl(220 30% 12% / 0.7), hsl(220 30% 12%));
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    color: hsl(0 0% 100%);
+  }
+  .dark .btn-primary {
+    background: linear-gradient(to bottom, hsl(0 0% 100% / 0.25), hsl(0 0% 100% / 0.05));
+    color: hsl(var(--foreground));
+  }
+  .btn-primary > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 100%;
+    width: 100%;
+    padding-inline: 1.25rem;
+    border-radius: 9999px;
+    background: hsl(220 30% 12%);
+    color: hsl(0 0% 100%);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dark .btn-primary > span {
+    background: hsl(220 43% 4%);
+    color: hsl(var(--foreground));
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  /* Secondary CTA */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card) / 0.6);
+    color: hsl(var(--foreground));
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-secondary:hover {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border-strong));
+  }
+
+  /* Quiet bordered pill button (secondary actions across inner pages) */
+  .glass-btn {
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card) / 0.6);
+    color: hsl(var(--foreground));
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
   .glass-btn:hover {
-    transform: translateY(-1px);
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.16),
-      rgba(255, 255, 255, 0.08) 42%,
-      rgba(255, 255, 255, 0.11) 100%
-    );
-  }
-  .glass-btn:active {
-    transform: translateY(0) scale(0.98);
-  }
-  :root:not(.dark) .glass-btn:hover {
-    background: #f4f4f5;
+    background: hsl(var(--card));
+    border-color: hsl(var(--border-strong));
   }
 
-  /* Pill input */
+  /* Input field, borderless with a soft tonal fill */
+  .field {
+    width: 100%;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background: hsl(var(--foreground) / 0.06);
+    color: hsl(var(--foreground));
+    font-size: 0.9375rem;
+    outline: none;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .dark .field {
+    background: hsl(0 0% 100% / 0.05);
+  }
+  .field::placeholder {
+    color: hsl(var(--subtle));
+  }
+  .field:focus {
+    background: hsl(var(--card));
+    box-shadow: 0 0 0 1px hsl(var(--border-strong));
+  }
+
   .frost-pill {
-    @apply w-full rounded-2xl px-4 py-2.5 text-sm outline-none transition-all;
-    border: 1px solid var(--border);
-    background: var(--input);
+    @apply w-full rounded-full px-4 py-2.5 text-sm outline-none transition-all;
+    border: 1px solid transparent;
+    background: hsl(var(--foreground) / 0.06);
   }
-  :root:not(.dark) .frost-pill {
-    border-color: var(--border);
-    background: #ffffff;
+  .dark .frost-pill {
+    background: hsl(0 0% 100% / 0.05);
   }
-  .frost-pill:focus-within,
-  .frost-pill:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
-  }
-  :root:not(.dark) .frost-pill:focus-within,
-  :root:not(.dark) .frost-pill:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  .frost-pill:focus,
+  .frost-pill:focus-within {
+    background: hsl(var(--card));
+    box-shadow: 0 0 0 1px hsl(var(--border-strong));
   }
 
-  /* Metallic accents — podium only */
+  /* Segmented control (filter / sort groups) */
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.3125rem;
+    border-radius: 9999px;
+    background: hsl(var(--muted) / 0.85);
+  }
+  .dark .segmented {
+    background: hsl(0 0% 100% / 0.04);
+  }
+  .segmented-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    height: 2rem;
+    padding-inline: 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+    white-space: nowrap;
+    transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .segmented-item:hover {
+    color: hsl(var(--foreground));
+  }
+  .segmented-item[data-active="true"] {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    box-shadow: 0 1px 2px hsl(220 30% 12% / 0.1);
+  }
+  .dark .segmented-item[data-active="true"] {
+    background: hsl(0 0% 100% / 0.1);
+    box-shadow: none;
+  }
+
+  /* Leaderboard row */
+  .board-row {
+    display: grid;
+    align-items: center;
+    border-radius: 9999px;
+    background: hsl(var(--muted) / 0.5);
+    transition: background-color 0.2s ease;
+  }
+  .board-row:hover {
+    background: hsl(var(--muted));
+  }
+  .board-row[data-own="true"] {
+    background: hsl(var(--muted));
+    box-shadow: inset 0 0 0 1px hsl(var(--border-strong));
+  }
+
+  /* Brushed-metal podium bars */
+  .podium-bar {
+    --metal-top: 218 12% 79%;
+    --metal-mid: 218 10% 65%;
+    --metal-bottom: 218 9% 49%;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background-color: hsl(var(--metal-mid));
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        hsl(0 0% 100% / 0.14) 0 1px,
+        hsl(0 0% 0% / 0.05) 1px 2px,
+        transparent 2px 4px
+      ),
+      radial-gradient(130% 55% at 50% -10%, hsl(0 0% 100% / 0.45), transparent 62%),
+      linear-gradient(180deg, hsl(var(--metal-top)), hsl(var(--metal-mid)) 46%, hsl(var(--metal-bottom)));
+    box-shadow:
+      inset 0 3px 2px hsl(0 0% 100% / 0.8),
+      inset 2px 0 3px hsl(0 0% 100% / 0.3),
+      inset -2px 0 4px hsl(0 0% 0% / 0.2),
+      0 18px 34px -24px hsl(220 43% 3% / 0.7);
+  }
+  .podium-gold {
+    --metal-top: 45 64% 78%;
+    --metal-mid: 43 48% 61%;
+    --metal-bottom: 40 36% 41%;
+  }
+  .podium-silver {
+    --metal-top: 218 14% 91%;
+    --metal-mid: 218 9% 74%;
+    --metal-bottom: 218 7% 51%;
+  }
+  .podium-bronze {
+    --metal-top: 26 57% 77%;
+    --metal-mid: 24 43% 59%;
+    --metal-bottom: 22 34% 39%;
+  }
+  .podium-rank {
+    color: hsl(220 30% 12% / 0.85);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  /* Legacy metal gradients kept for older surfaces */
   .gold-metal {
     background: linear-gradient(135deg, #8a6d1f 0%, #f0d57a 48%, #8a6d1f 100%);
   }
@@ -194,101 +484,71 @@
   .bronze-metal {
     background: linear-gradient(135deg, #7c4a21 0%, #c08552 48%, #7c4a21 100%);
   }
-  /* Metallic podium strips */
-  .gold-metal,
-  .silver-metal,
-  .bronze-metal {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      0 6px 18px -8px rgba(0, 0, 0, 0.5);
+
+  /* Micro chip */
+  .chip {
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card) / 0.7);
+    color: hsl(var(--muted-foreground));
   }
 
-  /* Docked bottom bar - flat, opaque, full width */
+  /* Floating bottom dock */
   .dock {
-    @apply fixed inset-x-0 bottom-0 z-50;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    background: #0c0c0c;
+    position: fixed;
+    inset-inline: 0;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    overflow-x: clip;
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
   }
-  .dock > * {
+  .dock-glass {
     position: relative;
-    z-index: 1;
+    isolation: isolate;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--border));
+    background: linear-gradient(180deg, #ffffff17, #ffffff08);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow: 0 18px 40px -28px hsl(220 43% 3% / 0.8);
   }
-  :root:not(.dark) .dock {
-    border-color: rgba(10, 10, 10, 0.08);
-    background: #ffffff;
+  :root:not(.dark) .dock-glass {
+    background: linear-gradient(180deg, #f9fafbf0, #dee1e8e6);
   }
-  /* Active state inside the dock */
   .dock a[aria-current="page"] {
-    background: radial-gradient(
-      100% 130% at 50% 0%,
-      rgba(255, 255, 255, 0.14),
-      rgba(255, 255, 255, 0.05) 70%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color: hsl(var(--foreground));
+    background: hsl(var(--foreground) / 0.08);
   }
   :root:not(.dark) .dock a[aria-current="page"] {
-    background: radial-gradient(
-      100% 130% at 50% 0%,
-      rgba(10, 10, 10, 0.09),
-      rgba(10, 10, 10, 0.03) 70%
-    );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      inset 0 0 0 1px rgba(10, 10, 10, 0.07);
-  }
-
-  /* Reduced motion: drop the lifts */
-  @media (prefers-reduced-motion: reduce) {
-    .glass-lift,
-    .glass-btn {
-      transition: none;
-    }
-    .glass-lift:hover {
-      transform: none;
-    }
-  }
-
-  /* Chip: tiny glass-like fill without backdrop-filter (cheap for pills) */
-  .chip {
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  }
-  :root:not(.dark) .chip {
-    border-color: rgba(10, 10, 10, 0.08);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.62));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+    background: hsl(220 30% 12% / 0.08);
   }
 
   .scroll-thin {
     scrollbar-width: thin;
-    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-color: hsl(var(--border-strong)) transparent;
   }
   .scroll-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   .scroll-thin::-webkit-scrollbar-thumb {
-    background: var(--border-strong);
-    border-radius: 999px;
+    background: hsl(var(--border-strong));
+    border-radius: 9999px;
   }
 
-  /* Hero ambient: a single soft pool of light, no grid squares */
-  .hero-grid {
-    background-image: radial-gradient(
-      ellipse 72% 58% at 50% 0%,
-      rgba(255, 255, 255, 0.05),
-      transparent 70%
-    );
-  }
-  :root:not(.dark) .hero-grid {
-    background-image: radial-gradient(
-      ellipse 72% 58% at 50% 0%,
-      rgba(0, 0, 0, 0.03),
-      transparent 70%
-    );
+  @media (prefers-reduced-motion: reduce) {
+    .glass-lift,
+    .btn-primary,
+    .pill,
+    .icon-pill {
+      transition: none;
+    }
+    .glass-lift:hover,
+    .btn-primary:hover {
+      transform: none;
+    }
   }
 }
 

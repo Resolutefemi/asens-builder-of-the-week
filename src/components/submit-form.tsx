@@ -271,7 +271,7 @@ export function SubmitForm({
                 <CircleNotch className="h-3.5 w-3.5 animate-spin" /> Reading repo...
               </span>
             ) : repoNotice ? (
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-accent">
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-foreground">
                 <MagicWand className="h-3.5 w-3.5" /> {repoNotice}
               </span>
             ) : null}
@@ -471,7 +471,7 @@ export function SubmitForm({
               }}
               className={cn(
                 "glass col-span-2 flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-dashed text-center transition-colors",
-                thumbDrag ? "border-accent bg-accent/5" : "hover:border-foreground/40"
+                thumbDrag ? "border-foreground bg-foreground/5" : "hover:border-foreground/40"
               )}
             >
               {thumbnail ? (
@@ -554,7 +554,7 @@ export function SubmitForm({
                 }}
                 className={cn(
                   "glass col-span-1 flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-dashed text-center transition-colors",
-                  shotDrag ? "border-accent bg-accent/5" : "hover:border-foreground/40"
+                  shotDrag ? "border-foreground bg-foreground/5" : "hover:border-foreground/40"
                 )}
               >
                 <Plus className="h-5 w-5 text-subtle" />
@@ -627,15 +627,15 @@ export function SubmitForm({
           <p className="font-display text-sm font-semibold">Launch readiness</p>
           <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
             <li className="flex items-center gap-2">
-              <CheckCircle className={cn("h-4 w-4", titleOk ? "text-accent" : "text-subtle")} />
+              <CheckCircle className={cn("h-4 w-4", titleOk ? "text-foreground" : "text-subtle")} />
               Title (3+ characters)
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle className={cn("h-4 w-4", taglineOk ? "text-accent" : "text-subtle")} />
+              <CheckCircle className={cn("h-4 w-4", taglineOk ? "text-foreground" : "text-subtle")} />
               Tagline (5+ characters)
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle className={cn("h-4 w-4", descOk ? "text-accent" : "text-subtle")} />
+              <CheckCircle className={cn("h-4 w-4", descOk ? "text-foreground" : "text-subtle")} />
               Description (30+ characters)
             </li>
           </ul>
@@ -653,7 +653,7 @@ export function SubmitForm({
             className={cn(
               "mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all active:scale-[0.99]",
               ready
-                ? "bg-accent text-accent-foreground hover:opacity-90"
+                ? "bg-primary text-primary-foreground hover:opacity-90"
                 : "cursor-not-allowed bg-muted text-subtle"
             )}
           >

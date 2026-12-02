@@ -1,28 +1,22 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { getCurrentStudent } from "@/lib/auth";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileDock } from "@/components/mobile-dock";
 
-const displayFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-display",
+const aspekta = localFont({
+  src: [
+    {
+      path: "../../public/fonts/AspektaVF.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-aspekta",
   display: "swap",
-});
-
-const bodyFont = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -34,7 +28,7 @@ export const metadata: Metadata = {
     "The official launchpad and showcase of ASENS, FUTA Chapter. Ship your build, claim the week.",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('asens-theme')||'dark';var d=t!=='light';document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('asens-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.classList.toggle('light',!d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 export default async function RootLayout({
   children,
@@ -53,13 +47,16 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${displayFont.variable} ${bodyFont.variable} ${jetbrains.variable} font-sans min-h-screen flex flex-col`}
+        className={`${aspekta.variable} relative min-h-dvh overflow-x-clip font-sans`}
       >
         {/* Theme boot: runs synchronously before first paint to avoid a flash */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <SiteHeader viewer={viewer} />
-        <main className="flex-1 pb-24 pt-14">{children}</main>
-        <SiteFooter />
+        <div className="app-backdrop" aria-hidden />
+        <div className="relative z-10 flex min-h-dvh flex-col">
+          <SiteHeader viewer={viewer} />
+          <main className="page-container flex-1 pb-6">{children}</main>
+          <SiteFooter />
+        </div>
         <MobileDock viewer={viewer} />
       </body>
     </html>

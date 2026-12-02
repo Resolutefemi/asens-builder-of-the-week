@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, Plus, Rocket, Users } from "@phosphor-icons/react/ssr";
-import { LogoLockup } from "./logo";
+import { Plus } from "@phosphor-icons/react/ssr";
+import { LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 import { VerifyModalTrigger } from "./verify-modal";
@@ -18,65 +18,52 @@ type ViewerProp = {
 } | null;
 
 const NAV_ITEMS = [
-  { href: "/", label: "Launchpad", icon: Rocket },
-  { href: "/builders", label: "Builders", icon: Users },
-  { href: "/archive", label: "Archive", icon: Archive },
+  { href: "/builders", label: "Builders" },
+  { href: "/archive", label: "Archive" },
 ];
 
 export function SiteHeader({ viewer }: { viewer: ViewerProp }) {
   const pathname = usePathname();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="glass-strong w-full rounded-none border-x-0 border-t-0">
-        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
-          <LogoLockup compact />
+    <header className="relative z-20 flex h-[68px] w-full items-center justify-between gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
+      <div className="flex min-h-11 shrink-0 items-center gap-1.5 sm:gap-2">
+        <Link href="/" className="pill h-11 gap-2 pl-1.5 pr-3.5" aria-label="ASENS FUTA home">
+          <LogoMark size={30} />
+          <span className="text-[13px] font-medium tracking-tight">ASENS FUTA</span>
+          <span className="hidden text-[13px] font-normal text-muted-foreground md:inline">
+            Builder of the Week
+          </span>
+        </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-            {NAV_ITEMS.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-muted text-foreground"
-                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+        <nav className="hidden items-center gap-1.5 sm:flex" aria-label="Primary">
+          {NAV_ITEMS.map((item) => {
+            const active = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn("pill h-11 px-4", active && "bg-card border-border-strong")}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
 
-          <div className="flex items-center gap-2">
-            <Link
-              href="/submit"
-              className="hidden items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex"
-            >
-              <Plus className="h-3.5 w-3.5" weight="bold" />
-              Launch
-            </Link>
-            <ThemeToggle />
-            {viewer ? (
-              <UserMenu viewer={viewer} />
-            ) : (
-              <VerifyModalTrigger
-                shortLabel="Verify ID"
-                className="whitespace-nowrap rounded-full bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-opacity hover:opacity-85 sm:text-sm"
-              />
-            )}
-          </div>
-        </div>
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <Link href="/submit" className="pill h-11 px-4" aria-label="Submit a build">
+          <Plus className="h-3.5 w-3.5" weight="bold" />
+          <span className="hidden sm:inline">Submit</span>
+        </Link>
+        <ThemeToggle />
+        {viewer ? (
+          <UserMenu viewer={viewer} />
+        ) : (
+          <VerifyModalTrigger shortLabel="Verify ID" className="pill h-11 px-4 text-[13px]" />
+        )}
       </div>
     </header>
   );

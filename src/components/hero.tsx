@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Archive, Plus, Rocket, User, Users } from "@phosphor-icons/react/ssr";
+import { MagnifyingGlass, ArrowRight, ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { Countdown } from "./countdown";
-import { VerifyModalTrigger } from "./verify-modal";
 
 export function Hero({
   cycleLabel,
@@ -10,6 +9,7 @@ export function Hero({
   viewerName,
   viewerMatric,
   totalBuilds,
+  query = "",
 }: {
   cycleLabel: string;
   endDate: string;
@@ -17,95 +17,78 @@ export function Hero({
   viewerName?: string | null;
   viewerMatric?: string | null;
   totalBuilds: number;
+  query?: string;
 }) {
-  if (signedIn && viewerName && viewerMatric) {
-    const firstName = viewerName.split(" ")[0];
-    const profileHref = `/builder/${viewerMatric.replaceAll("/", "-")}`;
-
-    return (
-      <section className="border-b border-border bg-card/50">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-          <div className="glass flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                Weekly Leaderboard · {totalBuilds} {totalBuilds === 1 ? "build" : "builds"} live
-              </div>
-              <h1 className="font-display mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Welcome back, {firstName}.
-              </h1>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Ready to ship something new or back your favorite Software Engineering builds this week?
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                <Link
-                  href="/submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
-                >
-                  <Plus className="h-4 w-4" weight="bold" />
-                  Launch a build
-                </Link>
-                <Link
-                  href={profileHref}
-                  className="glass-btn inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium"
-                >
-                  <User className="h-4 w-4" />
-                  My profile
-                </Link>
-                <Link
-                  href="/builders"
-                  className="glass-btn inline-flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium"
-                >
-                  <Users className="h-4 w-4" />
-                  Leaderboard
-                </Link>
-              </div>
-            </div>
-
-            <div className="shrink-0">
-              <Countdown endDate={endDate} cycleLabel={cycleLabel} />
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const profileHref =
+    signedIn && viewerMatric ? `/builder/${viewerMatric.replaceAll("/", "-")}` : null;
 
   return (
-    <section className="hero-grid border-b border-border">
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-4 pb-14 pt-14 text-center sm:px-6 sm:pb-20 sm:pt-20">
-        <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-          Ship your build.
-          <br />
-          Claim the week.
-        </h1>
+    <section className="flex flex-col items-center pt-4 text-center sm:pt-10">
+      <span className="pill h-7 px-2.5 text-[11px] text-muted-foreground">
+        {signedIn && viewerName
+          ? `Signed in · ${viewerName.split(" ")[0]}`
+          : "ASENS · FUTA Chapter"}
+      </span>
 
-        <p className="mt-5 max-w-xl text-balance text-sm leading-relaxed text-muted-foreground sm:text-base">
-          The official Software Engineering launchpad at FUTA. Share what you
-          built, earn community upvotes, and climb the weekly podium.
-        </p>
+      <h1 className="text-gradient mt-3 max-w-full text-balance text-[34px] font-[350] leading-[1.05] tracking-[-0.04em] sm:mt-4 sm:text-[64px] sm:leading-[1.02]">
+        Ship your build.
+        <br />
+        Take your place.
+      </h1>
 
-        <div className="mt-8">
-          <Countdown endDate={endDate} cycleLabel={cycleLabel} />
+      <p className="mt-3 max-w-[36rem] text-balance text-sm text-muted-foreground sm:mt-4 sm:text-base">
+        The community leaderboard for Software Engineering at FUTA. Launch what
+        you shipped, then climb as the department backs it.
+      </p>
+
+      <form
+        action="/"
+        method="get"
+        className="mt-6 flex w-full max-w-[36rem] items-center gap-2 sm:mt-7"
+        role="search"
+      >
+        <div className="relative min-w-0 flex-1">
+          <MagnifyingGlass className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
+          <input
+            type="search"
+            name="q"
+            defaultValue={query}
+            placeholder="Search a build or builder"
+            aria-label="Search builds and builders"
+            className="field h-12 pl-12 pr-12"
+          />
         </div>
 
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          <Link
-            href="/submit"
-            className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-all hover:opacity-90 active:scale-[0.98]"
-          >
-            <Rocket className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
-            Launch a Project
-          </Link>
-          <VerifyModalTrigger className="glass glass-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium" />
-          <Link
-            href="/archive"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Archive className="h-4 w-4" />
-            Archive
-          </Link>
-        </div>
+        <button type="submit" className="btn-primary h-12 shrink-0" aria-label="Search builds">
+          <span className="px-3 sm:px-5">
+            <span className="hidden sm:inline">Search</span>
+            <ArrowRight className="h-4 w-4" weight="bold" />
+          </span>
+        </button>
+
+        <Link
+          href="/submit"
+          aria-label="Submit a build"
+          title="Submit a build"
+          className="icon-pill h-12 w-12 shrink-0"
+        >
+          <ArrowUpRight className="h-[18px] w-[18px]" />
+        </Link>
+      </form>
+
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <Countdown endDate={endDate} cycleLabel={cycleLabel} variant="inline" />
+        <span className="hidden h-3 w-px bg-border sm:block" aria-hidden />
+        <Link
+          href={profileHref ?? "/builders"}
+          className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {profileHref ? "My builder profile" : "All builders"}
+        </Link>
+        <span className="hidden h-3 w-px bg-border sm:block" aria-hidden />
+        <span className="text-xs text-muted-foreground">
+          {totalBuilds} {totalBuilds === 1 ? "build" : "builds"} live
+        </span>
       </div>
     </section>
   );

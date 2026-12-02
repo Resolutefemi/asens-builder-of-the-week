@@ -13,6 +13,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     const root = document.documentElement;
     const next = !root.classList.contains("dark");
     root.classList.toggle("dark", next);
+    root.classList.toggle("light", !next);
     root.style.colorScheme = next ? "dark" : "light";
     try {
       localStorage.setItem("asens-theme", next ? "dark" : "light");
@@ -27,13 +28,10 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label="Toggle color theme"
       title="Toggle theme"
-      className={cn(
-        "glass glass-btn inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground",
-        className
-      )}
+      className={cn("icon-pill", className)}
     >
-      <Sun className="hidden h-4 w-4 dark:block" />
-      <Moon className="block h-4 w-4 dark:hidden" />
+      <Sun className="hidden h-[17px] w-[17px] dark:block" />
+      <Moon className="block h-[17px] w-[17px] dark:hidden" />
     </button>
   );
 }
