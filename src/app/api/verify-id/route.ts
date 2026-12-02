@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
     const existing = await db.student.findUnique({
       where: { matricNumber: result.fields.matricNumber },
-      select: { fullName: true, level: true, avatarMediaId: true },
+      select: { fullName: true, displayName: true, level: true, avatarMediaId: true },
     });
 
     return NextResponse.json({
@@ -82,6 +82,7 @@ export async function POST(req: NextRequest) {
         confidence: result.fields.confidence,
       },
       returningStudent: Boolean(existing),
+      previousDisplayName: existing?.displayName ?? null,
     });
   } catch (error) {
     console.error("[api/verify-id]", error);

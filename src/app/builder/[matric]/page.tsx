@@ -6,8 +6,8 @@ import { getCurrentStudent } from "@/lib/auth";
 import { getActiveCycle } from "@/lib/cycles";
 import { getProjectsByBuilder, getWinnerBadgesFor } from "@/lib/queries";
 import { cycleLabel, monthName } from "@/lib/cycles";
-import { fetchGitHubProfile } from "@/lib/github";
 import { formatDate, levelLabel, timeAgo } from "@/lib/utils";
+import { trackLabel } from "@/lib/tracks";
 import { Avatar } from "@/components/avatar";
 import { TechPills } from "@/components/tech-pills";
 import { ProjectCard } from "@/components/project-card";
@@ -21,16 +21,17 @@ export async function generateMetadata({
 }) {
   const { matric } = await params;
   const normalized = matric.replace(/-/g, "/");
-  const student = await db.student.findUnique({
-    where: { matricNumber: normalized },
-    select: { fullName: true, bio: true },
+  const student = await db.student.findFirst({
+    where: { OR: [{ id: matric }, { matricNumber: normalized }] },
+    select: { fullName: true, displayName: true, bio: true },
   });
+  const name = student ? student.displayName?.trim() || student.fullName : "";
   return student
     ? {
-        title: `${student.fullName} · ${normalized}`,
-        description: student.bio ?? `${student.fullName} on ASENS Builder of the Week`,
+        title: `${name} · ${normalized}`,
+        description: student.bio ?? `${name} on ASENS Builder of the Week`,
         openGraph: {
-          title: `${student.fullName} · ${normalized}`,
+          title: `${name} · ${normalized}`,
           description: student.bio ?? `Verified FUTA Software Engineering builder`,
           images: [`/api/og/builder/${matric}`],
         },
@@ -52,8 +53,9 @@ export default async function BuilderPage({
   const { matric } = await params;
   const normalized = matric.replace(/-/g, "/");
 
-  const student = await db.student.findUnique({
-    where: { matricNumber: normalized },
+  // Public links carry the student id; old matric links still resolve.
+  const student = await db.student.findFirst({
+    where: { OR: [{ id: matric }, { matricNumber: normalized }] },
   });
   if (!student) notFound();
 
@@ -64,9 +66,7 @@ export default async function BuilderPage({
     getActiveCycle(),
   ]);
 
-  const github = student.githubUsername
-    ? await fetchGitHubProfile(student.githubUsername)
-    : null;
+  const builderName = student.displayName?.trim() || student.fullName;
 
   const links = [
     student.portfolioUrl ? { href: student.portfolioUrl, label: "Portfolio", icon: Globe } : null,
@@ -85,18 +85,18 @@ export default async function BuilderPage({
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
             <Avatar
               mediaId={student.avatarMediaId}
-              name={student.fullName}
+              name={builderName}
               className="h-20 w-20 text-2xl"
               ringClass="ring-2 ring-gold ring-offset-2 ring-offset-background"
             />
             <div className="min-w-0 flex-1">
               <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                {student.fullName}
+                {builderName}
               </h1>
-              <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
-                <SealCheck className="h-4 w-4 text-foreground" />
-                {student.matricNumber}
-                <span className="chip ml-1 rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wider text-subtle">
+              <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+                <SealCheck className="h-4 w-4 shrink-0 text-foreground" />
+                <span>{trackLabel(student.track)}</span>
+                <span className="chip rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wider text-subtle">
                   Verified
                 </span>
               </p>
@@ -185,11 +185,9 @@ export default async function BuilderPage({
                 GitHub
               </p>
               <p className="mt-0.5 text-sm font-medium">
-                {github
-                  ? `${github.public_repos} repos · ${github.followers} followers`
-                  : student.githubUsername
-                    ? `@${student.githubUsername}`
-                    : "Not linked"}
+                {student.githubUsername
+                  ? `${student.githubFollowers} followers · ${student.githubCommits} commits`
+                  : "Not linked"}
               </p>
             </div>
           </div>

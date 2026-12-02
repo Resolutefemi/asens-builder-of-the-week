@@ -40,7 +40,6 @@ export function HomeLeaderboard({
             p.title.toLowerCase().includes(q) ||
             p.tagline.toLowerCase().includes(q) ||
             p.builder.fullName.toLowerCase().includes(q) ||
-            p.builder.matricNumber.toLowerCase().includes(q) ||
             p.techStack.some((t) => t.toLowerCase().includes(q))
         )
       : source;

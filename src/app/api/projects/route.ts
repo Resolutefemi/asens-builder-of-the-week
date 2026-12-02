@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
     orderBy: [{ votes: { _count: "desc" } }, { createdAt: "asc" }],
     include: {
       builder: {
-        select: { fullName: true, matricNumber: true, avatarMediaId: true },
+        select: { fullName: true, displayName: true, avatarMediaId: true },
       },
       _count: { select: { votes: true, comments: true } },
     },
@@ -54,7 +54,10 @@ export async function GET(req: NextRequest) {
       voteCount: p._count.votes,
       commentCount: p._count.comments,
       createdAt: p.createdAt,
-      builder: p.builder,
+      builder: {
+        fullName: p.builder.displayName?.trim() || p.builder.fullName,
+        avatarMediaId: p.builder.avatarMediaId,
+      },
     })),
   });
 }

@@ -2,21 +2,34 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle as CheckCircle, CircleNotch as CircleNotch, X } from "@phosphor-icons/react/ssr";
+import { ArrowsClockwise as ArrowsClockwise, CheckCircle as CheckCircle, CircleNotch as CircleNotch, X } from "@phosphor-icons/react/ssr";
 import { Avatar } from "./avatar";
 import { cn } from "@/lib/utils";
+import { TRACKS } from "@/lib/tracks";
+import { ALL_SUGGESTED_SKILLS } from "@/lib/skills";
 import { uploadImage } from "@/lib/client-image";
+import { timeAgo } from "@/lib/utils";
 
 type StudentProp = {
   fullName: string;
+  displayName: string | null;
   matricNumber: string;
   level: string | null;
+  track: string | null;
   bio: string | null;
   techStack: string[];
   portfolioUrl: string | null;
   twitterUrl: string | null;
   linkedinUrl: string | null;
   githubUsername: string | null;
+  githubFollowers: number;
+  githubFollowing: number;
+  githubPublicRepos: number;
+  githubStars: number;
+  githubCommits: number;
+  githubLanguages: string[];
+  githubAvatarUrl: string | null;
+  githubSyncedAt: Date | null;
   avatarMediaId: string | null;
 };
 
@@ -26,7 +39,19 @@ export function ProfileForm({ student }: { student: StudentProp }) {
   const router = useRouter();
   const [avatarMediaId, setAvatarMediaId] = useState(student.avatarMediaId);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [displayName, setDisplayName] = useState(student.displayName ?? student.fullName);
+  const [githubStats, setGithubStats] = useState({
+    followers: student.githubFollowers,
+    following: student.githubFollowing,
+    publicRepos: student.githubPublicRepos,
+    stars: student.githubStars,
+    commits: student.githubCommits,
+    languages: student.githubLanguages,
+    syncedAt: student.githubSyncedAt,
+  });
+  const [syncing, setSyncing] = useState(false);
   const [level, setLevel] = useState(student.level ?? "");
+  const [track, setTrack] = useState(student.track ?? "");
   const [bio, setBio] = useState(student.bio ?? "");
   const [tags, setTags] = useState<string[]>(student.techStack);
   const [tagInput, setTagInput] = useState("");
@@ -81,6 +106,38 @@ export function ProfileForm({ student }: { student: StudentProp }) {
     setMessage(`GitHub verified: @${data.profile.login}`);
   }
 
+  async function refreshGithub() {
+    setSyncing(true);
+    setError("");
+    setMessage("");
+    try {
+      const res = await fetch("/api/github/sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ force: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error ?? "Could not refresh GitHub stats.");
+        return;
+      }
+      setGithubStats({
+        followers: data.stats.followers,
+        following: data.stats.following,
+        publicRepos: data.stats.publicRepos,
+        stars: data.stats.stars,
+        commits: data.stats.commits,
+        languages: data.stats.languages,
+        syncedAt: new Date(),
+      });
+      setMessage("GitHub stats refreshed.");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSyncing(false);
+    }
+  }
+
   async function save() {
     setSaving(true);
     setError("");
@@ -90,8 +147,10 @@ export function ProfileForm({ student }: { student: StudentProp }) {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          displayName,
           avatarMediaId,
           level: level || null,
+          track: track || null,
           bio,
           techStack: tags,
           portfolioUrl,
@@ -154,6 +213,22 @@ export function ProfileForm({ student }: { student: StudentProp }) {
           Academic & bio
         </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <label className="block sm:col-span-2">
+            <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+              Display name (shown on leaderboards)
+            </span>
+            <input
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              maxLength={40}
+              placeholder={student.fullName}
+              className="frost-pill"
+            />
+            <span className="mt-1 block text-[11px] leading-relaxed text-subtle">
+              This is the name the boards, comments and your profile show. Your
+              verified name stays on your record.
+            </span>
+          </label>
           <label className="block">
             <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
               Academic level
@@ -171,6 +246,32 @@ export function ProfileForm({ student }: { student: StudentProp }) {
               ))}
             </select>
           </label>
+          <div className="sm:col-span-2">
+            <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+              Skill track
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {TRACKS.map((t) => (
+                <button
+                  key={t.slug}
+                  type="button"
+                  onClick={() => setTrack(track === t.slug ? "" : t.slug)}
+                  aria-pressed={track === t.slug}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                    track === t.slug
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground"
+                  )}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-subtle">
+              Your track decides which leaderboard you compete on.
+            </p>
+          </div>
           <label className="block sm:col-span-2">
             <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
               Bio
@@ -218,10 +319,29 @@ export function ProfileForm({ student }: { student: StudentProp }) {
                   }
                 }}
                 onBlur={addTag}
-                placeholder="TypeScript, Next.js, Prisma..."
+                placeholder="TypeScript, Rust, Figma..."
                 className="min-w-[120px] flex-1 bg-transparent text-sm outline-none"
                 maxLength={24}
               />
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {ALL_SUGGESTED_SKILLS.filter(
+                (s) => !tags.some((t) => t.toLowerCase() === s.toLowerCase())
+              )
+                .slice(0, 14)
+                .map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => {
+                      if (tags.length >= 8) return setError("Up to 8 tech tags.");
+                      setTags((x) => [...x, s]);
+                    }}
+                    className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+                  >
+                    + {s}
+                  </button>
+                ))}
             </div>
           </label>
         </div>
@@ -289,6 +409,60 @@ export function ProfileForm({ student }: { student: StudentProp }) {
               <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">
                 Linked: @{githubVerified}
               </p>
+            )}
+            {githubVerified && (
+              <div className="mt-3 rounded-2xl border border-border p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
+                    GitHub snapshot
+                  </p>
+                  <button
+                    type="button"
+                    onClick={refreshGithub}
+                    disabled={syncing}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
+                  >
+                    {syncing ? (
+                      <CircleNotch className="h-3 w-3 animate-spin" />
+                    ) : (
+                      <ArrowsClockwise className="h-3 w-3" />
+                    )}
+                    Refresh
+                  </button>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-2 text-center">
+                  {[
+                    ["Followers", githubStats.followers],
+                    ["Commits", githubStats.commits],
+                    ["Stars", githubStats.stars],
+                    ["Repos", githubStats.publicRepos],
+                  ].map(([label, value]) => (
+                    <div key={label as string}>
+                      <p className="font-mono text-sm font-medium tabular-nums">{value}</p>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-subtle">
+                        {label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                {githubStats.languages.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {githubStats.languages.slice(0, 6).map((language) => (
+                      <span
+                        key={language}
+                        className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                      >
+                        {language}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {githubStats.syncedAt && (
+                  <p className="mt-2 font-mono text-[10px] text-subtle">
+                    updated {timeAgo(githubStats.syncedAt)}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </div>

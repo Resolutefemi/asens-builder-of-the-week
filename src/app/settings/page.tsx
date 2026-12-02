@@ -12,7 +12,7 @@ export default async function SettingsPage() {
 
   if (!student) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center sm:py-24">
+      <div className="mx-auto max-w-lg py-16 text-center sm:py-24">
         <SettingsIcon className="mx-auto h-10 w-10 text-subtle" />
         <h1 className="font-display mt-4 text-2xl font-medium tracking-tight">
           Verify your student ID first
@@ -29,7 +29,7 @@ export default async function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto w-full max-w-2xl py-10 sm:py-16">
       <div className="mb-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
           Profile settings
@@ -39,10 +39,10 @@ export default async function SettingsPage() {
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Your name and matric number are locked from your verified ID card.
-          Everything else (photo, level, bio, tech stack, links) is yours to
-          shape.{" "}
+          Everything else — display name, photo, level, bio, tech stack, links —
+          is yours to shape.{" "}
           <Link
-            href={`/builder/${student.matricNumber.replaceAll("/", "-")}`}
+            href={`/builder/${student.id}`}
             className="font-medium text-foreground underline underline-offset-4"
           >
             View public profile
@@ -53,14 +53,24 @@ export default async function SettingsPage() {
       <ProfileForm
         student={{
           fullName: student.fullName,
+          displayName: student.displayName,
           matricNumber: student.matricNumber,
           level: student.level,
+          track: student.track,
           bio: student.bio,
           techStack: student.techStack,
           portfolioUrl: student.portfolioUrl,
           twitterUrl: student.twitterUrl,
           linkedinUrl: student.linkedinUrl,
           githubUsername: student.githubUsername,
+          githubFollowers: student.githubFollowers,
+          githubFollowing: student.githubFollowing,
+          githubPublicRepos: student.githubPublicRepos,
+          githubStars: student.githubStars,
+          githubCommits: student.githubCommits,
+          githubLanguages: student.githubLanguages,
+          githubAvatarUrl: student.githubAvatarUrl,
+          githubSyncedAt: student.githubSyncedAt,
           avatarMediaId: student.avatarMediaId,
         }}
       />

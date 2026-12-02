@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getCurrentStudent } from "@/lib/auth";
-import { fetchGitHubProfile } from "@/lib/github";
+import { fetchGitHubProfile, fetchGitHubStats } from "@/lib/github";
 import { isValidMediaRef } from "@/lib/media";
 import { isValidHttpUrl } from "@/lib/utils";
+import { normalizeTrack } from "@/lib/tracks";
 
 export const runtime = "nodejs";
 
@@ -30,6 +31,26 @@ export async function PATCH(req: NextRequest) {
     if (body.level === null || body.level === "") data.level = null;
     else if (typeof body.level === "string" && LEVELS.has(body.level)) data.level = body.level;
     else return NextResponse.json({ error: "Invalid academic level." }, { status: 400 });
+  }
+
+  if (body.track !== undefined) {
+    if (body.track === null || body.track === "") data.track = null;
+    else {
+      const track = normalizeTrack(body.track);
+      if (!track) return NextResponse.json({ error: "Choose a valid skill track." }, { status: 400 });
+      data.track = track;
+    }
+  }
+
+  if (body.displayName !== undefined) {
+    const name = typeof body.displayName === "string" ? body.displayName.trim() : "";
+    if (name && (name.length < 2 || name.length > 40)) {
+      return NextResponse.json(
+        { error: "Display name must be 2-40 characters." },
+        { status: 400 }
+      );
+    }
+    data.displayName = name || null;
   }
 
   if (body.bio !== undefined) {
@@ -95,6 +116,17 @@ export async function PATCH(req: NextRequest) {
         );
       }
       data.githubUsername = profile.login;
+      const stats = await fetchGitHubStats(profile.login);
+      if (stats) {
+        data.githubFollowers = stats.followers;
+        data.githubFollowing = stats.following;
+        data.githubPublicRepos = stats.publicRepos;
+        data.githubStars = stats.stars;
+        data.githubCommits = stats.commits;
+        data.githubLanguages = stats.languages;
+        data.githubAvatarUrl = stats.avatarUrl;
+        data.githubSyncedAt = new Date();
+      }
     }
   }
 

@@ -34,7 +34,7 @@ export function UserMenu({ viewer }: { viewer: ViewerProp }) {
     router.refresh();
   }
 
-  const profileHref = `/builder/${viewer.matricNumber.replaceAll("/", "-")}`;
+  const profileHref = `/builder/${viewer.id}`;
 
   return (
     <div className="relative" ref={ref}>
@@ -51,8 +51,8 @@ export function UserMenu({ viewer }: { viewer: ViewerProp }) {
         <div className="glass-strong rise absolute right-0 top-11 z-[60] w-56 overflow-hidden rounded-2xl shadow-xl">
           <div className="border-b border-border px-4 py-3">
             <p className="truncate text-sm font-medium">{viewer.fullName}</p>
-            <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-              {viewer.matricNumber}
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
+              Verified student
             </p>
           </div>
           <div className="p-1.5 text-sm">

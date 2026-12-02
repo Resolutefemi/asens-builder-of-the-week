@@ -19,6 +19,8 @@ type ViewerProp = {
 
 const NAV_ITEMS = [
   { href: "/builders", label: "Builders" },
+  { href: "/leaderboard", label: "Tracks" },
+  { href: "/github", label: "GitHub" },
   { href: "/archive", label: "Archive" },
 ];
 

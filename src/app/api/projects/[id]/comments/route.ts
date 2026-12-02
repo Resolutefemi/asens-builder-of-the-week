@@ -4,6 +4,14 @@ import { getCurrentStudent } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
+/** Comment authors always surface their public (display) name. */
+function withPublicName<T extends { student: { fullName: string; displayName: string | null } }>(
+  comment: T
+) {
+  const { displayName, ...student } = comment.student;
+  return { ...comment, student: { ...student, fullName: displayName?.trim() || student.fullName } };
+}
+
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -14,11 +22,11 @@ export async function GET(
     orderBy: { createdAt: "asc" },
     include: {
       student: {
-        select: { fullName: true, matricNumber: true, level: true, avatarMediaId: true },
+        select: { fullName: true, displayName: true, level: true, avatarMediaId: true },
       },
     },
   });
-  return NextResponse.json({ comments });
+  return NextResponse.json({ comments: comments.map(withPublicName) });
 }
 
 export async function POST(
@@ -49,9 +57,9 @@ export async function POST(
     data: { body: text, studentId: student.id, projectId: project.id },
     include: {
       student: {
-        select: { fullName: true, matricNumber: true, level: true, avatarMediaId: true },
+        select: { fullName: true, displayName: true, level: true, avatarMediaId: true },
       },
     },
   });
-  return NextResponse.json({ ok: true, comment });
+  return NextResponse.json({ ok: true, comment: withPublicName(comment) });
 }

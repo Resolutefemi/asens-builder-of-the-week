@@ -12,7 +12,6 @@ export type CommentItem = {
   createdAt: string;
   student: {
     fullName: string;
-    matricNumber: string;
     level: string | null;
     avatarMediaId: string | null;
   };
@@ -122,8 +121,8 @@ export function CommentSection({
                 <Avatar mediaId={c.student.avatarMediaId} name={c.student.fullName} className="h-7 w-7 text-[10px]" />
                 <div className="min-w-0 leading-tight">
                   <p className="truncate text-sm font-medium">{c.student.fullName}</p>
-                  <p className="font-mono text-[10px] text-subtle">
-                    {c.student.matricNumber}
+                  <p className="text-[10px] text-subtle">
+                    Verified{c.student.level ? ` · ${c.student.level}L` : ""}
                   </p>
                 </div>
                 <span

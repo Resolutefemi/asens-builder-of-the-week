@@ -19,8 +19,8 @@ export type RankedProject = {
   builder: {
     id: string;
     fullName: string;
-    matricNumber: string;
     level: string | null;
+    track: string | null;
     avatarMediaId: string | null;
   };
   cycle: {
@@ -38,8 +38,8 @@ export type RankedProject = {
 const projectInclude = {
   builder: {
     select: {
-      id: true, fullName: true, matricNumber: true,
-      level: true, avatarMediaId: true,
+      id: true, fullName: true, displayName: true,
+      level: true, track: true, avatarMediaId: true,
     },
   },
   cycle: {
@@ -58,12 +58,17 @@ export function decorateProjects(
   winnerProjectIds: Set<string> = new Set()
 ): RankedProject[] {
   return raw
-    .map((p) => ({
-      ...p,
-      voteCount: p.votes.length,
-      hasVoted: viewerId ? p.votes.some((v) => v.studentId === viewerId) : false,
-      winnerCycleId: winnerProjectIds.has(p.id) ? p.cycle.id : undefined,
-    }))
+    .map((p) => {
+      // `fullName` on a ranked project is always the public name.
+      const { displayName, ...builder } = p.builder;
+      return {
+        ...p,
+        builder: { ...builder, fullName: displayName?.trim() || builder.fullName },
+        voteCount: p.votes.length,
+        hasVoted: viewerId ? p.votes.some((v) => v.studentId === viewerId) : false,
+        winnerCycleId: winnerProjectIds.has(p.id) ? p.cycle.id : undefined,
+      };
+    })
     .sort((a, b) => b.voteCount - a.voteCount || a.createdAt.getTime() - b.createdAt.getTime());
 }
 
@@ -232,8 +237,8 @@ export async function getWinnerBadgesFor(studentId: string) {
 export type BuilderDirectoryEntry = {
   id: string;
   fullName: string;
-  matricNumber: string;
   level: string | null;
+  track: string | null;
   bio: string | null;
   avatarMediaId: string | null;
   githubUsername: string | null;
@@ -251,8 +256,9 @@ export async function getBuildersDirectory(): Promise<BuilderDirectoryEntry[]> {
       select: {
         id: true,
         fullName: true,
-        matricNumber: true,
+        displayName: true,
         level: true,
+        track: true,
         bio: true,
         avatarMediaId: true,
         githubUsername: true,
@@ -298,9 +304,9 @@ export async function getBuildersDirectory(): Promise<BuilderDirectoryEntry[]> {
 
     return {
       id: s.id,
-      fullName: s.fullName,
-      matricNumber: s.matricNumber,
+      fullName: s.displayName?.trim() || s.fullName,
       level: s.level,
+      track: s.track,
       bio: s.bio,
       avatarMediaId: s.avatarMediaId,
       githubUsername: s.githubUsername,

@@ -130,7 +130,7 @@ export function ProjectCard({
 
       <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 sm:pt-3">
         <Link
-          href={`/builder/${project.builder.matricNumber.replaceAll("/", "-")}`}
+          href={`/builder/${project.builder.id}`}
           className="flex min-w-0 w-fit items-center gap-1.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
         >
           <Avatar mediaId={project.builder.avatarMediaId} name={project.builder.fullName} className="h-5 w-5 text-[9px] sm:h-6 sm:w-6 sm:text-[10px]" />

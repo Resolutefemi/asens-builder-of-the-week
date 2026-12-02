@@ -7,6 +7,7 @@ import path from "path";
 import { db } from "@/lib/db";
 import { getMediaBytes, mediaUrl } from "@/lib/media";
 import { initialsOf, levelLabel } from "@/lib/utils";
+import { trackLabel } from "@/lib/tracks";
 
 export const runtime = "nodejs";
 
@@ -58,8 +59,8 @@ export async function GET(
   const { matric } = await params;
   const normalized = matric.replace(/-/g, "/");
 
-  const student = await db.student.findUnique({
-    where: { matricNumber: normalized },
+  const student = await db.student.findFirst({
+    where: { OR: [{ id: matric }, { matricNumber: normalized }] },
     include: {
       projects: {
         where: { disqualified: false },
@@ -176,18 +177,18 @@ export async function GET(
                 fontSize: "52px",
                 fontWeight: 700,
               },
-              initialsOf(student.fullName)
+              initialsOf(student.displayName?.trim() || student.fullName)
             ),
         h("div", { display: "flex", flexDirection: "column", gap: "10px", flex: "1" }, [
           h(
             "div",
             { color: "#FFFFFF", fontSize: "50px", fontWeight: 800, lineHeight: "1.08" },
-            student.fullName
+            student.displayName?.trim() || student.fullName
           ),
           h(
             "div",
             { color: "#A1A1AA", fontSize: "20px", letterSpacing: "1px" },
-            `${student.matricNumber}${
+            `${trackLabel(student.track)}${
               student.level ? ` · ${levelLabel(student.level)}` : ""
             } · Software Engineering`
           ),

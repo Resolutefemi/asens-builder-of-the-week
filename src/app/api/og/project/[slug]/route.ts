@@ -242,13 +242,13 @@ export async function GET(
                     fontSize: "22px",
                     fontWeight: 700,
                   },
-                  initialsOf(project.builder.fullName)
+                  initialsOf(project.builder.displayName?.trim() || project.builder.fullName)
                 ),
             h("div", { display: "flex", flexDirection: "column", gap: "4px" }, [
               h(
                 "div",
                 { color: "#FFFFFF", fontSize: "22px", fontWeight: 700 },
-                project.builder.fullName
+                project.builder.displayName?.trim() || project.builder.fullName
               ),
               h(
                 "div",

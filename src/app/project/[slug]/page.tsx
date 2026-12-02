@@ -7,6 +7,7 @@ import { getCurrentStudent } from "@/lib/auth";
 import { getActiveCycle } from "@/lib/cycles";
 import { cycleLabel } from "@/lib/cycles";
 import { levelLabel } from "@/lib/utils";
+import { trackLabel } from "@/lib/tracks";
 import { Avatar } from "@/components/avatar";
 import { TechPills } from "@/components/tech-pills";
 import { UpvoteButton } from "@/components/upvote-button";
@@ -15,6 +16,14 @@ import { ProjectGallery } from "@/components/project-gallery";
 import { BuilderProjectControls, ShareProjectButton } from "@/components/project-actions";
 
 export const dynamic = "force-dynamic";
+
+function shortHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -60,8 +69,9 @@ export default async function ProjectPage({
         select: {
           id: true,
           fullName: true,
-          matricNumber: true,
+          displayName: true,
           level: true,
+          track: true,
           bio: true,
           avatarMediaId: true,
           githubUsername: true,
@@ -75,7 +85,7 @@ export default async function ProjectPage({
           student: {
             select: {
               fullName: true,
-              matricNumber: true,
+              displayName: true,
               level: true,
               avatarMediaId: true,
             },
@@ -86,6 +96,9 @@ export default async function ProjectPage({
   });
 
   if (!project || project.disqualified) notFound();
+
+  const builderName =
+    project.builder.displayName?.trim() || project.builder.fullName;
 
   const active = await getActiveCycle();
   const votingOpen =
@@ -102,7 +115,11 @@ export default async function ProjectPage({
     id: c.id,
     body: c.body,
     createdAt: c.createdAt.toISOString(),
-    student: c.student,
+    student: {
+      fullName: c.student.displayName?.trim() || c.student.fullName,
+      level: c.student.level,
+      avatarMediaId: c.student.avatarMediaId,
+    },
   }));
 
   return (
@@ -159,6 +176,55 @@ export default async function ProjectPage({
             initialComments={initialComments}
             signedIn={Boolean(student)}
           />
+
+          {(project.repoUrl || project.demoUrl) && (
+            <section
+              aria-labelledby="build-links"
+              className="glass mt-8 rounded-3xl p-5 sm:p-6"
+            >
+              <h2
+                id="build-links"
+                className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground"
+              >
+                Links
+              </h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Where the build actually lives.
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-btn flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
+                  >
+                    <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium">
+                      <GithubLogo className="h-4 w-4" /> Repository
+                    </span>
+                    <span className="truncate font-mono text-[11px] text-subtle">
+                      {shortHost(project.repoUrl)}
+                    </span>
+                  </a>
+                )}
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-btn flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
+                  >
+                    <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium">
+                      <ArrowUpRight className="h-4 w-4" /> Live demo
+                    </span>
+                    <span className="truncate font-mono text-[11px] text-subtle">
+                      {shortHost(project.demoUrl)}
+                    </span>
+                  </a>
+                )}
+              </div>
+            </section>
+          )}
         </div>
         </div>
 
@@ -220,18 +286,18 @@ export default async function ProjectPage({
               The builder
             </h2>
             <Link
-              href={`/builder/${project.builder.matricNumber.replaceAll("/", "-")}`}
+              href={`/builder/${project.builder.id}`}
               className="mt-4 flex items-center gap-3.5 transition-opacity hover:opacity-85"
             >
               <Avatar
                 mediaId={project.builder.avatarMediaId}
-                name={project.builder.fullName}
+                name={builderName}
                 className="h-12 w-12 text-base"
               />
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-sm font-medium">{project.builder.fullName}</p>
-                <p className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                  <SealCheck className="h-3.5 w-3.5" /> {project.builder.matricNumber}
+                <p className="truncate text-sm font-medium">{builderName}</p>
+                <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                  <SealCheck className="h-3.5 w-3.5" /> {trackLabel(project.builder.track)}
                 </p>
                 {project.builder.level && (
                   <p className="mt-0.5 text-xs text-subtle">

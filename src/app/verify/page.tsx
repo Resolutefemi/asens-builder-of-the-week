@@ -11,8 +11,8 @@ export default async function VerifyPage() {
     <Suspense>
       <VerifyClient
         signedIn={Boolean(student)}
-        viewerName={student?.fullName ?? null}
-        viewerMatric={student?.matricNumber ?? null}
+        viewerName={student ? student.displayName?.trim() || student.fullName : null}
+        viewerTrack={student?.track ?? null}
       />
     </Suspense>
   );

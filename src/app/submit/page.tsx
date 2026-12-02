@@ -19,7 +19,7 @@ export default async function SubmitPage({
 
   if (!student) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center sm:py-24">
+      <div className="mx-auto max-w-lg py-12 text-center sm:py-20">
         <Rocket className="mx-auto h-10 w-10 text-subtle" />
         <h1 className="font-display mt-4 text-2xl font-medium tracking-tight">
           Verify your student ID first
@@ -72,9 +72,9 @@ export default async function SubmitPage({
         cycleLabel={cycleLabel(cycle)}
         builder={{
           id: student.id,
-          fullName: student.fullName,
-          matricNumber: student.matricNumber,
+          fullName: student.displayName?.trim() || student.fullName,
           level: student.level,
+          track: student.track,
           avatarMediaId: student.avatarMediaId,
         }}
         initialProject={

@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { cycleLabel, monthName } from "@/lib/cycles";
 import { initialsOf, levelLabel } from "@/lib/utils";
 import { getMediaBytes, mediaUrl } from "@/lib/media";
+import { trackLabel } from "@/lib/tracks";
 import { WinnerCardTemplate } from "./card-template";
 
 export const runtime = "nodejs";
@@ -74,9 +75,9 @@ export async function GET(
   const element = WinnerCardTemplate({
     logoDataUri: await readLogoDataUri(),
     avatarDataUri: await mediaDataUri(badge.student.avatarMediaId),
-    initials: initialsOf(badge.student.fullName),
-    fullName: badge.student.fullName,
-    matric: badge.student.matricNumber,
+    initials: initialsOf(badge.student.displayName?.trim() || badge.student.fullName),
+    fullName: badge.student.displayName?.trim() || badge.student.fullName,
+    meta: trackLabel(badge.student.track),
     level: levelLabel(badge.student.level) || "Software Engineering",
     projectTitle: badge.project.title,
     tagline: badge.project.tagline,

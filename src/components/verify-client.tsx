@@ -6,6 +6,8 @@ import Link from "next/link";
 import { SealCheck as SealCheck, Camera, CheckCircle as CheckCircle, IdentificationCard as IdentificationCard, CircleNotch as CircleNotch, Lock, ArrowsClockwise as ArrowsClockwise, Scan, ShieldCheck, UploadSimple as UploadSimple, XCircle } from "@phosphor-icons/react/ssr";
 import { LogoMark } from "./logo";
 import { cn } from "@/lib/utils";
+import { TRACKS, trackLabel } from "@/lib/tracks";
+import { SKILL_CHIPS } from "@/lib/skills";
 import { compressImage } from "@/lib/client-image";
 
 type Extracted = {
@@ -22,6 +24,7 @@ type VerifyResponse = {
   grant?: string;
   fields?: Extracted;
   returningStudent?: boolean;
+  previousDisplayName?: string | null;
 };
 
 const MATRIC_RE = /^SEN\/\d{2}\/\d{4}$/;
@@ -30,11 +33,11 @@ const JAMB_RE = /^\d{12}[A-Z]{2}$/;
 export function VerifyClient({
   signedIn,
   viewerName,
-  viewerMatric,
+  viewerTrack,
 }: {
   signedIn: boolean;
   viewerName: string | null;
-  viewerMatric: string | null;
+  viewerTrack: string | null;
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -50,6 +53,10 @@ export function VerifyClient({
   const [result, setResult] = useState<VerifyResponse | null>(null);
   const [edited, setEdited] = useState<Extracted | null>(null);
   const [matricError, setMatricError] = useState("");
+  const [level, setLevel] = useState("");
+  const [track, setTrack] = useState("");
+  const [skills, setSkills] = useState<string[]>([]);
+  const [displayName, setDisplayName] = useState("");
   const [completing, setCompleting] = useState(false);
   const [completeError, setCompleteError] = useState("");
 
@@ -84,7 +91,10 @@ export function VerifyClient({
       const res = await fetch("/api/verify-id", { method: "POST", body: form });
       const data: VerifyResponse = await res.json();
       setResult(data);
-      if (data.status === "ok" && data.fields) setEdited({ ...data.fields });
+      if (data.status === "ok" && data.fields) {
+        setEdited({ ...data.fields });
+        setDisplayName(data.previousDisplayName?.trim() || data.fields.fullName);
+      }
     } catch {
       setResult({ status: "rejected", reason: "Network error. Please try again." });
     } finally {
@@ -109,7 +119,13 @@ export function VerifyClient({
       const res = await fetch("/api/auth/complete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ grant: result.grant }),
+        body: JSON.stringify({
+          grant: result.grant,
+          level,
+          track,
+          skills,
+          displayName: displayName.trim(),
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -142,12 +158,13 @@ export function VerifyClient({
   // ── Already verified state ──────────────────────────────
   if (signedIn) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 sm:py-24">
+      <div className="mx-auto max-w-lg py-12 sm:py-20">
         <div className="glass rounded-3xl p-8 text-center">
           <CheckCircle className="mx-auto h-10 w-10" />
           <h1 className="font-display mt-4 text-xl font-medium tracking-tight">You&apos;re verified</h1>
-          <p className="mt-2 font-mono text-sm text-muted-foreground">
-            {viewerName} · {viewerMatric}
+          <p className="mt-2 text-sm font-medium">{viewerName}</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
+            {viewerTrack ? trackLabel(viewerTrack) : "Track not set — add it in settings"}
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
             Your student ID has been validated against the department register
@@ -175,7 +192,7 @@ export function VerifyClient({
   const accepted = result?.status === "ok";
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-12 sm:py-16">
+    <div className="mx-auto max-w-lg py-10 sm:py-16">
       <div className="text-center">
         <LogoMark size={56} className="mx-auto" />
         <h1 className="font-display mt-4 text-2xl font-medium tracking-tight sm:text-3xl">
@@ -413,6 +430,99 @@ export function VerifyClient({
                 </span>
               )}
             </label>
+            <label className="block">
+              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                Display name
+              </span>
+              <input
+                type="text"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="How the leaderboard shows you"
+                className="frost-pill"
+                maxLength={40}
+                aria-label="Display name"
+              />
+              <span className="mt-1.5 block text-[11px] leading-relaxed text-subtle">
+                This is the name on the leaderboards, comments and your public
+                profile. Your card name stays on your record.
+              </span>
+            </label>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                  Academic level
+                </span>
+                <select
+                  value={level}
+                  onChange={(e) => setLevel(e.target.value)}
+                  className="frost-pill appearance-none"
+                  aria-label="Academic level"
+                >
+                  <option value="">Select level</option>
+                  {["100", "200", "300", "400", "500"].map((l) => (
+                    <option key={l} value={l}>
+                      {l} Level
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                  Skill track
+                </span>
+                <select
+                  value={track}
+                  onChange={(e) => setTrack(e.target.value)}
+                  className="frost-pill appearance-none"
+                  aria-label="Skill track"
+                >
+                  <option value="">What do you build?</option>
+                  {TRACKS.map((t) => (
+                    <option key={t.slug} value={t.slug}>
+                      {t.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div>
+              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                Languages & tools you work with
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {SKILL_CHIPS.map((skill) => {
+                  const on = skills.includes(skill);
+                  return (
+                    <button
+                      key={skill}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() =>
+                        setSkills((prev) =>
+                          on ? prev.filter((s) => s !== skill) : prev.length >= 8 ? prev : [...prev, skill]
+                        )
+                      }
+                      className={cn(
+                        "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
+                        on
+                          ? "border-foreground bg-foreground text-background"
+                          : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground"
+                      )}
+                    >
+                      {skill}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-subtle">
+                Pick up to 8. Anything else you can add later in settings.
+              </p>
+            </div>
+            <p className="text-[11px] leading-relaxed text-subtle">
+              Your level and track decide which leaderboard you compete on. You
+              can change them later in settings.
+            </p>
             {edited.department && (
               <p className="font-mono text-[11px] text-subtle">
                 Department: {edited.department}
@@ -423,7 +533,15 @@ export function VerifyClient({
           <button
             type="button"
             onClick={complete}
-            disabled={completing || Boolean(matricError) || edited.fullName.trim().length < 3}
+            disabled={
+              completing ||
+              Boolean(matricError) ||
+              edited.fullName.trim().length < 3 ||
+              displayName.trim().length < 2 ||
+              !level ||
+              !track ||
+              skills.length === 0
+            }
             className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-60"
           >
             {completing ? (

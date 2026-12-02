@@ -9,7 +9,7 @@ export function WinnerCardTemplate({
   avatarDataUri,
   initials,
   fullName,
-  matric,
+  meta,
   level,
   projectTitle,
   tagline,
@@ -23,7 +23,7 @@ export function WinnerCardTemplate({
   avatarDataUri: string | null;
   initials: string;
   fullName: string;
-  matric: string;
+  meta: string;
   level: string;
   projectTitle: string;
   tagline: string;
@@ -91,7 +91,7 @@ export function WinnerCardTemplate({
             textTransform: "uppercase",
           }, "Builder of the Week"),
           h("div", { color: "#FFFFFF", fontSize: "58px", fontWeight: 800, lineHeight: "1.05" }, fullName),
-          h("div", { color: "#A1A1AA", fontSize: "20px", letterSpacing: "2px" }, `${matric}  \u00B7  ${level}`),
+          h("div", { color: "#A1A1AA", fontSize: "20px", letterSpacing: "2px" }, `${meta}  \u00B7  ${level}`),
           h("div", { display: "flex", alignItems: "center", gap: "14px", marginTop: "6px" }, [
             h("div", {
               color: "#0A0A0A", background: "#F4F4F5", fontSize: "20px", fontWeight: 700,

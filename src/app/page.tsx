@@ -38,8 +38,8 @@ export default async function HomePage({
         cycleLabel={cycleLabel(cycle)}
         endDate={new Date(cycle.endDate).toISOString()}
         signedIn={Boolean(student)}
-        viewerName={student?.fullName ?? null}
-        viewerMatric={student?.matricNumber ?? null}
+        viewerName={student ? student.displayName?.trim() || student.fullName : null}
+        viewerId={student?.id ?? null}
         totalBuilds={projects.length}
         query={query}
       />

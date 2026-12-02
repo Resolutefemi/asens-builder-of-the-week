@@ -33,22 +33,67 @@ async function main() {
 
   console.log("Creating students...");
   const studentsData = [
-    { matricNumber: "SEN/20/0487", fullName: "Femi Ariyo", level: "500", bio: "Building for the department. Backend, infra and the occasional spicy frontend.", techStack: ["TypeScript", "Next.js", "Prisma", "Postgres"], githubUsername: "resolutefemi", isAdmin: true },
-    { matricNumber: "SEN/25/7497", fullName: "Ilesanmi Temiloluwa", level: "100", bio: "100L and already shipping. Obsessed with clean UIs.", techStack: ["React", "Tailwind", "Supabase"], githubUsername: "temi-ilesanmi" },
-    { matricNumber: "SEN/21/4102", fullName: "Adeyemi Toluwahase Grace", level: "500", bio: "Data engineering by day, web tools by night.", techStack: ["Python", "Django", "Postgres", "Pandas"], githubUsername: "grace-adeyemi" },
-    { matricNumber: "SEN/22/3128", fullName: "Chukwuemeka David", level: "400", bio: "Mobile-first. Flutter is my second language.", techStack: ["Flutter", "Dart", "Firebase"], githubUsername: "david-chukwuemeka" },
-    { matricNumber: "SEN/21/5560", fullName: "Ogunleye Peter", level: "500", bio: "Embedded and IoT tinkerer who web-ifies everything.", techStack: ["Node.js", "MQTT", "Vue"] },
-    { matricNumber: "SEN/23/2001", fullName: "Adebisi Aminat", level: "300", bio: "Fintech curious. API design enjoyer.", techStack: ["FastAPI", "React", "Redis"], githubUsername: "aminat-adebisi" },
-    { matricNumber: "SEN/22/1877", fullName: "Olaiwon Abdullahi", level: "400", bio: "Civil-engineering dropout turned SE. Charts and dashboards guy.", techStack: ["Svelte", "Chart.js", "Python"] },
-    { matricNumber: "SEN/20/3311", fullName: "Balogun Samuel", level: "500", bio: "Design systems, DX tooling and too many side projects.", techStack: ["Next.js", "Tailwind", "tRPC"] },
-    { matricNumber: "SEN/24/1042", fullName: "Eze Favour", level: "200", bio: "Game dev dreams, web dev reality.", techStack: ["Unity", "C#", "Phaser"] },
-    { matricNumber: "SEN/19/2245", fullName: "Afolabi Damilola", level: "500", bio: "The senior that reviews everyone's PRs. Testing advocate.", techStack: ["Java", "Spring", "Jest"] },
+    { matricNumber: "SEN/20/0487", fullName: "Femi Ariyo", level: "500", track: "backend", bio: "Building for the department. Backend, infra and the occasional spicy frontend.", techStack: ["TypeScript", "Next.js", "Prisma", "Postgres"], githubUsername: "resolutefemi", isAdmin: true },
+    { matricNumber: "SEN/25/7497", fullName: "Ilesanmi Temiloluwa", level: "100", track: "frontend", bio: "100L and already shipping. Obsessed with clean UIs.", techStack: ["React", "Tailwind", "Supabase"], githubUsername: "temi-ilesanmi" },
+    { matricNumber: "SEN/21/4102", fullName: "Adeyemi Toluwahase Grace", level: "500", track: "backend", bio: "Data engineering by day, web tools by night.", techStack: ["Python", "Django", "Postgres", "Pandas"], githubUsername: "grace-adeyemi" },
+    { matricNumber: "SEN/22/3128", fullName: "Chukwuemeka David", level: "400", track: "frontend", bio: "Mobile-first. Flutter is my second language.", techStack: ["Flutter", "Dart", "Firebase"], githubUsername: "david-chukwuemeka" },
+    { matricNumber: "SEN/21/5560", fullName: "Ogunleye Peter", level: "500", track: "devops", bio: "Embedded and IoT tinkerer who web-ifies everything.", techStack: ["Node.js", "MQTT", "Vue"] },
+    { matricNumber: "SEN/23/2001", fullName: "Adebisi Aminat", level: "300", track: "backend", bio: "Fintech curious. API design enjoyer.", techStack: ["FastAPI", "React", "Redis"], githubUsername: "aminat-adebisi" },
+    { matricNumber: "SEN/22/1877", fullName: "Olaiwon Abdullahi", level: "400", track: "frontend", bio: "Civil-engineering dropout turned SE. Charts and dashboards guy.", techStack: ["Svelte", "Chart.js", "Python"] },
+    { matricNumber: "SEN/20/3311", fullName: "Balogun Samuel", level: "500", track: "uiux", bio: "Design systems, DX tooling and too many side projects.", techStack: ["Next.js", "Tailwind", "tRPC"] },
+    { matricNumber: "SEN/24/1042", fullName: "Eze Favour", level: "200", track: "product", bio: "Game dev dreams, web dev reality.", techStack: ["Unity", "C#", "Phaser"] },
+    { matricNumber: "SEN/19/2245", fullName: "Afolabi Damilola", level: "500", track: "devops", bio: "The senior that reviews everyone's PRs. Testing advocate.", techStack: ["Java", "Spring", "Jest"] },
   ];
+
+  // Leaderboards show the display name; these are the shorts people actually use.
+  const displayNames: Record<string, string> = {
+    "SEN/20/0487": "Femi A.",
+    "SEN/25/7497": "Temi",
+    "SEN/21/4102": "Grace",
+    "SEN/22/3128": "David C.",
+    "SEN/21/5560": "Peter O.",
+    "SEN/23/2001": "Aminat",
+    "SEN/22/1877": "Abdullahi",
+    "SEN/20/3311": "Samuel B.",
+    "SEN/24/1042": "Favour",
+    "SEN/19/2245": "Damilola",
+  };
+
+  // A GitHub snapshot for the linked accounts (real numbers come from the API).
+  const githubSnapshots: Record<
+    string,
+    { followers: number; commits: number; stars: number; repos: number; languages: string[] }
+  > = {
+    resolutefemi: { followers: 63, commits: 1284, stars: 47, repos: 24, languages: ["TypeScript", "JavaScript", "Python", "Solidity"] },
+    "temi-ilesanmi": { followers: 18, commits: 214, stars: 9, repos: 12, languages: ["TypeScript", "JavaScript"] },
+    "grace-adeyemi": { followers: 24, commits: 402, stars: 15, repos: 10, languages: ["Python", "SQL", "Jupyter Notebook"] },
+    "david-chukwuemeka": { followers: 31, commits: 356, stars: 22, repos: 14, languages: ["Dart", "TypeScript"] },
+    "aminat-adebisi": { followers: 45, commits: 512, stars: 30, repos: 16, languages: ["Python", "TypeScript", "Go"] },
+    "abdullahiolaiwon": { followers: 12, commits: 168, stars: 5, repos: 8, languages: ["Svelte", "JavaScript"] },
+    "samuelbalogun": { followers: 27, commits: 298, stars: 18, repos: 11, languages: ["TypeScript", "Rust"] },
+    "damilola-afolabi": { followers: 39, commits: 741, stars: 26, repos: 19, languages: ["Java", "Dockerfile"] },
+  };
 
   const students: Record<string, { id: string; fullName: string }> = {};
   for (const s of studentsData) {
+    const snapshot = s.githubUsername ? githubSnapshots[s.githubUsername] : undefined;
     const created = await db.student.create({
-      data: { ...s, isAdmin: s.isAdmin ?? false, idCardHash: `seed-${s.matricNumber}` },
+      data: {
+        ...s,
+        displayName: displayNames[s.matricNumber] ?? null,
+        ...(snapshot
+          ? {
+              githubFollowers: snapshot.followers,
+              githubCommits: snapshot.commits,
+              githubStars: snapshot.stars,
+              githubPublicRepos: snapshot.repos,
+              githubLanguages: snapshot.languages,
+              githubSyncedAt: new Date(),
+            }
+          : {}),
+        isAdmin: s.isAdmin ?? false,
+        idCardHash: `seed-${s.matricNumber}`,
+      },
     });
     students[s.matricNumber] = { id: created.id, fullName: created.fullName };
   }
@@ -61,6 +106,7 @@ async function main() {
     "Olatunji Seun", "Omotosho Racheal", "Salami Kofoworola", "Tijani Mujeeb",
     "Uchebrightness Chidi", "Yekini Sherifat",
   ];
+  const extraTracks = ["frontend", "backend", "devops", "uiux", "product", "graphic"];
   for (let i = 0; i < extraNames.length; i += 1) {
     const yy = 21 + (i % 5);
     const serial = String(7000 + i * 37).slice(0, 4);
@@ -69,7 +115,8 @@ async function main() {
       data: {
         matricNumber: matric,
         fullName: extraNames[i],
-        level: String(100 + (5 - (yy - 21)) * 100),
+        level: String(Math.min(500, 100 + (5 - (yy - 21)) * 100)),
+        track: extraTracks[i % extraTracks.length],
         idCardHash: `seed-${matric}`,
       },
     });

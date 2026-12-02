@@ -3,6 +3,7 @@ import Link from "next/link";
 const LINKS = [
   { href: "/", label: "Leaderboard" },
   { href: "/builders", label: "Builders" },
+  { href: "/github", label: "GitHub" },
   { href: "/archive", label: "Archive" },
   { href: "/submit", label: "Submit a build" },
   { href: "/verify", label: "Verify student ID" },

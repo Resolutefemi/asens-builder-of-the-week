@@ -98,7 +98,7 @@ export function HomeTable({
               </div>
 
               <Link
-                href={`/builder/${project.builder.matricNumber.replaceAll("/", "-")}`}
+                href={`/builder/${project.builder.id}`}
                 className="hidden min-w-0 items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground md:flex"
               >
                 <Avatar

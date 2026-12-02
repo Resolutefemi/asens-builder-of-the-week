@@ -37,7 +37,7 @@ export default async function RootLayout({
   const viewer = student
     ? {
         id: student.id,
-        fullName: student.fullName,
+        fullName: student.displayName?.trim() || student.fullName,
         matricNumber: student.matricNumber,
         isAdmin: student.isAdmin,
         avatarMediaId: student.avatarMediaId,

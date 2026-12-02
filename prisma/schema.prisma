@@ -23,10 +23,20 @@ model Student {
   id             String        @id @default(cuid())
   matricNumber   String        @unique
   fullName       String
+  displayName    String? // public name shown on leaderboards; falls back to fullName
   level          String?
+  track          String? // skill track slug, see src/lib/tracks.ts
   bio            String?
   avatarMediaId  String?
-  githubUsername String?       @unique
+  githubUsername  String?       @unique
+  githubFollowers Int           @default(0)
+  githubFollowing Int           @default(0)
+  githubPublicRepos Int         @default(0)
+  githubStars     Int           @default(0)
+  githubCommits   Int           @default(0)
+  githubLanguages String[]      @default([])
+  githubAvatarUrl String?
+  githubSyncedAt  DateTime?
   portfolioUrl   String?
   twitterUrl     String?
   linkedinUrl    String?

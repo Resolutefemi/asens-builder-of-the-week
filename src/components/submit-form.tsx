@@ -20,31 +20,19 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 import { uploadImage } from "@/lib/client-image";
+import { ALL_SUGGESTED_SKILLS } from "@/lib/skills";
 import { mediaUrl } from "@/lib/media-url";
 import { ProjectCard } from "./project-card";
 
 type Shot = { id: string; url: string };
 
-const SUGGESTED_TAGS = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind",
-  "Python",
-  "Node.js",
-  "Postgres",
-  "Prisma",
-  "Flutter",
-  "FastAPI",
-  "Go",
-  "Docker",
-];
+
 
 export type SubmitBuilderPreview = {
   id: string;
   fullName: string;
-  matricNumber: string;
   level: string | null;
+  track: string | null;
   avatarMediaId: string | null;
 };
 
@@ -435,7 +423,7 @@ export function SubmitForm({
             </div>
 
             <div className="scroll-thin -mx-1 mt-2.5 flex w-[calc(100%+0.5rem)] min-w-0 gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-              {SUGGESTED_TAGS.filter(
+              {ALL_SUGGESTED_SKILLS.filter(
                 (s) => !tags.some((t) => t.toLowerCase() === s.toLowerCase())
               ).map((s) => (
                 <button

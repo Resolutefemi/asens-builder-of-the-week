@@ -7,7 +7,7 @@ export function Hero({
   endDate,
   signedIn,
   viewerName,
-  viewerMatric,
+  viewerId,
   totalBuilds,
   query = "",
 }: {
@@ -15,12 +15,11 @@ export function Hero({
   endDate: string;
   signedIn: boolean;
   viewerName?: string | null;
-  viewerMatric?: string | null;
+  viewerId?: string | null;
   totalBuilds: number;
   query?: string;
 }) {
-  const profileHref =
-    signedIn && viewerMatric ? `/builder/${viewerMatric.replaceAll("/", "-")}` : null;
+  const profileHref = signedIn && viewerId ? `/builder/${viewerId}` : null;
 
   return (
     <section className="flex flex-col items-center pt-4 text-center sm:pt-10">

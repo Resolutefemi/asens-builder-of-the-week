@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, House, Plus, User, Users } from "@phosphor-icons/react/ssr";
+import {
+  Archive,
+  GithubLogo,
+  House,
+  Plus,
+  Trophy,
+  User,
+  Users,
+} from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 type ViewerProp = {
@@ -15,14 +23,14 @@ type ViewerProp = {
 
 export function MobileDock({ viewer }: { viewer: ViewerProp }) {
   const pathname = usePathname();
-  const profileHref = viewer
-    ? `/builder/${viewer.matricNumber.replaceAll("/", "-")}`
-    : "/verify";
+  const profileHref = viewer ? `/builder/${viewer.id}` : "/verify";
 
   const items = [
     { href: "/", label: "Home", icon: House },
     { href: "/builders", label: "Builders", icon: Users },
     { href: "/submit", label: "Submit", icon: Plus, accent: true },
+    { href: "/leaderboard", label: "Tracks", icon: Trophy },
+    { href: "/github", label: "GitHub", icon: GithubLogo },
     { href: "/archive", label: "Archive", icon: Archive },
     { href: profileHref, label: viewer ? "Profile" : "Verify", icon: User },
   ];

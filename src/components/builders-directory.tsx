@@ -14,6 +14,7 @@ import type { BuilderDirectoryEntry } from "@/lib/queries";
 import { Avatar } from "./avatar";
 import { TechPills } from "./tech-pills";
 import { cn, levelLabel } from "@/lib/utils";
+import { trackLabel } from "@/lib/tracks";
 
 const LEVELS = ["100", "200", "300", "400", "500"] as const;
 type SortKey = "wins" | "upvotes" | "streak";
@@ -33,9 +34,9 @@ export function BuildersDirectory({
       if (level && b.level !== level) return false;
       if (q) {
         const matchName = b.fullName.toLowerCase().includes(q);
-        const matchMatric = b.matricNumber.toLowerCase().includes(q);
+        const matchTrack = trackLabel(b.track).toLowerCase().includes(q);
         const matchTech = b.techStack.some((t) => t.toLowerCase().includes(q));
-        if (!matchName && !matchMatric && !matchTech) return false;
+        if (!matchName && !matchTrack && !matchTech) return false;
       }
       return true;
     });
@@ -75,7 +76,7 @@ export function BuildersDirectory({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, matric, or stack..."
+            placeholder="Search by name, track, or stack..."
             className="frost-pill w-full !pl-10 !pr-9"
           />
           {query && (
@@ -181,7 +182,7 @@ export function BuildersDirectory({
           {filtered.map((b, idx) => (
             <Link
               key={b.id}
-              href={`/builder/${b.matricNumber.replaceAll("/", "-")}`}
+              href={`/builder/${b.id}`}
               className="glass glass-lift flex flex-col justify-between gap-4 rounded-3xl p-5"
             >
               <div>
@@ -203,9 +204,9 @@ export function BuildersDirectory({
                       </p>
                       <span className="font-mono text-xs text-subtle">#{idx + 1}</span>
                     </div>
-                    <p className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                       <SealCheck className="h-3.5 w-3.5 text-foreground" />
-                      {b.matricNumber}
+                      {trackLabel(b.track)}
                     </p>
                     {b.level && (
                       <p className="mt-0.5 text-xs text-subtle">{levelLabel(b.level)}</p>
