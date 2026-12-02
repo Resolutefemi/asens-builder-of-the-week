@@ -97,7 +97,7 @@ export function HomeLeaderboard({
       {/* Top three */}
       {top3.length > 0 ? (
         <div className="mt-8 sm:mt-10">
-          <Podium top3={top3} viewerId={viewerId} />
+          <Podium top3={top3} votingOpen={boardVotingOpen} viewerId={viewerId} />
         </div>
       ) : null}
 

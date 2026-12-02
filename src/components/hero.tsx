@@ -55,13 +55,24 @@ export function Hero({
             defaultValue={query}
             placeholder="Search a build or builder"
             aria-label="Search builds and builders"
-            className="field h-12 pl-12 pr-12"
+            className="field h-12 pl-11 pr-[3.25rem] sm:pl-12 sm:pr-12"
           />
+          <button
+            type="submit"
+            aria-label="Search builds"
+            className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-background transition-transform active:scale-95 sm:hidden"
+          >
+            <ArrowRight className="h-4 w-4" weight="bold" />
+          </button>
         </div>
 
-        <button type="submit" className="btn-primary h-12 shrink-0" aria-label="Search builds">
-          <span className="px-3 sm:px-5">
-            <span className="hidden sm:inline">Search</span>
+        <button
+          type="submit"
+          className="btn-primary hidden h-12 shrink-0 sm:inline-flex"
+          aria-label="Search builds"
+        >
+          <span className="px-5">
+            Search
             <ArrowRight className="h-4 w-4" weight="bold" />
           </span>
         </button>
@@ -70,7 +81,7 @@ export function Hero({
           href="/submit"
           aria-label="Submit a build"
           title="Submit a build"
-          className="icon-pill h-12 w-12 shrink-0"
+          className="icon-pill hidden h-12 w-12 shrink-0 sm:inline-flex"
         >
           <ArrowUpRight className="h-[18px] w-[18px]" />
         </Link>

@@ -47,13 +47,13 @@ export default async function SubmitPage({
     : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div data-wide className="mx-auto w-full max-w-6xl py-8 sm:py-14">
       <div className="mb-8 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
             {cycleLabel(cycle)}
           </p>
-          <h1 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="font-display mt-1.5 text-[26px] font-bold leading-[1.1] tracking-tight sm:mt-2 sm:text-4xl">
             {editingProject ? "Edit Your Launch" : "Launch a Project"}
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Crown } from "@phosphor-icons/react/ssr";
 import type { RankedProject } from "@/lib/queries";
 import { Avatar } from "./avatar";
+import { UpvoteButton } from "./upvote-button";
 import { cn, initialsOf } from "@/lib/utils";
 import { mediaUrl } from "@/lib/media-url";
 
@@ -20,6 +21,7 @@ const SLOTS: Slot[] = [
 
 export function Podium({
   top3,
+  votingOpen = false,
   viewerId = null,
 }: {
   top3: RankedProject[];
@@ -30,7 +32,51 @@ export function Podium({
   top3.slice(0, 3).forEach((p, i) => byRank.set(i + 1, p));
 
   return (
-    <section aria-label="Top 3 podium" className="grid grid-cols-3 items-end gap-2.5 sm:gap-4">
+    <section aria-label="Top 3 podium">
+      {/* Phones get readable rows; the stepped metal podium needs width. */}
+      <ol className="flex flex-col gap-2 sm:hidden">
+        {top3.slice(0, 3).map((project, i) => (
+          <li key={project.id} className="glass flex items-center gap-3 rounded-2xl p-2.5">
+            <span
+              className={cn(
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold tabular-nums",
+                i === 0 ? "bg-gold/15 text-gold" : "bg-muted text-muted-foreground"
+              )}
+            >
+              {i + 1}
+            </span>
+            <Link
+              href={`/project/${project.slug}`}
+              className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-border bg-card"
+              aria-label={project.title}
+            >
+              <ThumbOrAvatar project={project} />
+            </Link>
+            <div className="min-w-0 flex-1">
+              <Link
+                href={`/project/${project.slug}`}
+                className="block truncate text-[13px] font-semibold tracking-tight"
+              >
+                {project.title}
+              </Link>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {project.builder.fullName}
+              </p>
+            </div>
+            <UpvoteButton
+              projectId={project.id}
+              initialCount={project.voteCount}
+              initialVoted={project.hasVoted}
+              signedIn={viewerId !== null}
+              isOwn={viewerId !== null && project.builder.id === viewerId}
+              votingOpen={votingOpen}
+              size="sm"
+            />
+          </li>
+        ))}
+      </ol>
+
+      <div className="hidden grid-cols-3 items-end gap-4 sm:grid">
       {SLOTS.map((slot) => {
         const project = byRank.get(slot.rank);
         const isOwn = project && viewerId !== null ? project.builder.id === viewerId : false;
@@ -89,6 +135,7 @@ export function Podium({
           </div>
         );
       })}
+      </div>
     </section>
   );
 }

@@ -153,6 +153,15 @@
     padding-right: max(1rem, env(safe-area-inset-right));
   }
 
+  /* Pages that opt into a wider desktop canvas (forms, archive grids) */
+  @media (min-width: 1024px) {
+    .page-container:has(> [data-wide]) {
+      max-width: 72rem;
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+  }
+
   /* Full-bleed ambient wash behind everything */
   .app-backdrop {
     position: fixed;

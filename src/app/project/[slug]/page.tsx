@@ -106,7 +106,7 @@ export default async function ProjectPage({
   }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div data-wide className="mx-auto w-full max-w-6xl py-8 sm:py-14">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -114,9 +114,11 @@ export default async function ProjectPage({
         <ArrowLeft className="h-4 w-4" /> Back to the launchpad
       </Link>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
-        {/* Main column */}
-        <div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
+        {/* Left column — flattened on phones so actions can slot in between */}
+        <div className="contents lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block">
+        {/* Identity + gallery */}
+        <div className="order-1">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
               {project.title}
@@ -131,8 +133,11 @@ export default async function ProjectPage({
           </p>
 
           <ProjectGallery images={gallery} title={project.title} />
+        </div>
 
-          <div className="glass mt-8 rounded-3xl p-5 sm:p-6">
+        {/* Story + feedback */}
+        <div className="order-3 lg:mt-8">
+          <div className="glass rounded-3xl p-5 sm:p-6">
             <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
               About this build
             </h2>
@@ -155,9 +160,10 @@ export default async function ProjectPage({
             signedIn={Boolean(student)}
           />
         </div>
+        </div>
 
-        {/* Sidebar */}
-        <aside className="flex flex-col gap-5">
+        {/* Actions — first on phones, right rail on desktop */}
+        <div className="order-2 flex flex-col gap-5 lg:col-start-2 lg:row-start-1">
           <div className="glass rounded-3xl p-5">
             <div className="flex items-center justify-between gap-3">
               <UpvoteButton
@@ -206,7 +212,10 @@ export default async function ProjectPage({
             />
           )}
 
-          <div className="glass rounded-3xl p-5">
+        </div>
+
+        {/* Builder */}
+        <div className="glass order-4 rounded-3xl p-5 lg:col-start-2 lg:row-start-2">
             <h2 className="font-display text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">
               The builder
             </h2>
@@ -246,8 +255,7 @@ export default async function ProjectPage({
                 <GithubIcon className="h-4 w-4" /> @{project.builder.githubUsername}
               </a>
             )}
-          </div>
-        </aside>
+        </div>
       </div>
     </div>
   );

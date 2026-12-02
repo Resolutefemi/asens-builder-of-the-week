@@ -257,11 +257,11 @@ export function SubmitForm({
   const ready = titleOk && taglineOk && descOk;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.25fr_0.9fr] lg:items-start">
+    <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
       {/* Left column: Form steps */}
-      <div className="flex flex-col gap-5">
+      <div className="flex min-w-0 flex-col gap-5">
         {/* 1. Links & GitHub Auto-fill */}
-        <section className="glass rounded-3xl p-5 sm:p-6">
+        <section className="glass rounded-3xl p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               1. Links & Auto-fill
@@ -309,7 +309,7 @@ export function SubmitForm({
         </section>
 
         {/* 2. Core Details */}
-        <section className="glass rounded-3xl p-5 sm:p-6">
+        <section className="glass rounded-3xl p-4 sm:p-6">
           <h2 className="font-display text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground">
             2. Project Details
           </h2>
@@ -341,9 +341,9 @@ export function SubmitForm({
           </label>
 
           <div className="mt-4">
-            <div className="mb-1.5 flex items-center justify-between">
+            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
-                Description (Markdown supported)
+                Description<span className="hidden sm:inline"> (Markdown supported)</span>
               </span>
               <div className="inline-flex rounded-full border border-border p-0.5">
                 <button
@@ -434,7 +434,7 @@ export function SubmitForm({
               />
             </div>
 
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
+            <div className="scroll-thin -mx-1 mt-2.5 flex w-[calc(100%+0.5rem)] min-w-0 gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               {SUGGESTED_TAGS.filter(
                 (s) => !tags.some((t) => t.toLowerCase() === s.toLowerCase())
               ).map((s) => (
@@ -442,7 +442,7 @@ export function SubmitForm({
                   key={s}
                   type="button"
                   onClick={() => addTagValue(s)}
-                  className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
                 >
                   + {s}
                 </button>
@@ -452,11 +452,11 @@ export function SubmitForm({
         </section>
 
         {/* 3. Media */}
-        <section className="glass rounded-3xl p-5 sm:p-6">
+        <section className="glass rounded-3xl p-4 sm:p-6">
           <h2 className="font-display text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground">
             3. Media
           </h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
             <label
               onDragOver={(e) => {
                 e.preventDefault();
@@ -470,7 +470,7 @@ export function SubmitForm({
                 if (f && f.type.startsWith("image/")) void handleThumbFile(f);
               }}
               className={cn(
-                "glass col-span-2 flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-dashed text-center transition-colors",
+                "glass col-span-3 flex aspect-[16/10] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-dashed border-border-strong/70 text-center transition-colors sm:col-span-2 sm:aspect-[4/3]",
                 thumbDrag ? "border-foreground bg-foreground/5" : "hover:border-foreground/40"
               )}
             >
@@ -553,7 +553,10 @@ export function SubmitForm({
                   void handleShotFiles(Array.from(e.dataTransfer.files ?? []));
                 }}
                 className={cn(
-                  "glass col-span-1 flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-dashed text-center transition-colors",
+                  "glass flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-dashed border-border-strong/70 text-center transition-colors",
+                  shots.length === 0
+                    ? "col-span-3 aspect-[16/6] sm:col-span-1 sm:aspect-[4/3]"
+                    : "col-span-1 aspect-[4/3]",
                   shotDrag ? "border-foreground bg-foreground/5" : "hover:border-foreground/40"
                 )}
               >
@@ -583,8 +586,9 @@ export function SubmitForm({
       </div>
 
       {/* Right column: Sticky Live Preview + Checklist + Launch CTA */}
-      <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
-        <div className="flex flex-col gap-2">
+      <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-20">
+        {/* The preview is a desktop nicety; on phones it just eats the scroll. */}
+        <div className="hidden flex-col gap-2 lg:flex">
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
             Live launchpad preview
           </span>

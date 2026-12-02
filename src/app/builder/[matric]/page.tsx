@@ -78,7 +78,7 @@ export default async function BuilderPage({
   const totalVotes = projects.reduce((sum, p) => sum + p.voteCount, 0);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div data-wide className="mx-auto w-full max-w-6xl py-10 sm:py-16">
       {/* Identity card */}
       <section className="glass overflow-hidden rounded-3xl">
         <div className="hero-grid border-b border-border px-6 py-8 sm:px-8">

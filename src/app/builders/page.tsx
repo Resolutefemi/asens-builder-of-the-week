@@ -9,7 +9,7 @@ export default async function BuildersPage() {
   const builders = await getBuildersDirectory();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div data-wide className="mx-auto w-full max-w-6xl py-10 sm:py-16">
       <div className="mb-8 flex flex-col items-start gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">

@@ -54,9 +54,10 @@ export function SiteHeader({ viewer }: { viewer: ViewerProp }) {
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <Link href="/submit" className="pill h-11 px-4" aria-label="Submit a build">
+        {/* On phones the dock already carries Submit, so the header stays quiet. */}
+        <Link href="/submit" className="pill hidden h-11 px-4 sm:inline-flex" aria-label="Submit a build">
           <Plus className="h-3.5 w-3.5" weight="bold" />
-          <span className="hidden sm:inline">Submit</span>
+          <span>Submit</span>
         </Link>
         <ThemeToggle />
         {viewer ? (

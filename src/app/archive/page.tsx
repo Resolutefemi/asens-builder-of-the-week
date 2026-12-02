@@ -57,7 +57,7 @@ export default async function ArchivePage({
     .filter((g) => g.items.length > 0);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div data-wide className="mx-auto w-full max-w-6xl py-10 sm:py-16">
       <div className="mb-8 flex flex-col items-start gap-3 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
@@ -110,15 +110,15 @@ export default async function ArchivePage({
         ) : (
           groups.map((g) => (
             <section key={g.cycle.id} aria-label={cycleLabel({ ...g.cycle, startDate: new Date() })}>
-              <div className="mb-4 flex items-center justify-between border-b border-border pb-2">
-                <h2 className="font-display font-mono text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-2">
+                <h2 className="font-display font-mono text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-sm">
                   {monthName(g.cycle.month)} {g.cycle.year}
                 </h2>
-                <span className="font-mono text-[11px] text-subtle">
+                <span className="shrink-0 font-mono text-[10px] text-subtle sm:text-[11px]">
                   {g.items.length} {g.items.length === 1 ? "build" : "builds"} · voting locked
                 </span>
               </div>
-              <div className="flex flex-col gap-4">
+              <div className="grid gap-3.5 sm:gap-4 lg:grid-cols-2">
                 {g.items.map((p, i) => (
                   <ProjectCard
                     key={p.id}

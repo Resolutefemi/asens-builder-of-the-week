@@ -29,7 +29,7 @@ export function MobileDock({ viewer }: { viewer: ViewerProp }) {
 
   return (
     <nav className="dock md:hidden" aria-label="Dock">
-      <div className="dock-glass flex max-w-full items-center gap-0.5 overflow-x-auto p-1">
+      <div className="dock-glass flex items-center gap-0.5 p-1.5">
         {items.map((item) => {
           const active =
             item.href === "/"
@@ -57,11 +57,13 @@ export function MobileDock({ viewer }: { viewer: ViewerProp }) {
               aria-label={item.label}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex h-10 shrink-0 items-center justify-center gap-1 rounded-full px-2 text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors",
+                active
+                  ? "bg-foreground/[0.09] text-foreground"
+                  : "text-muted-foreground active:bg-foreground/[0.06]"
               )}
             >
-              <Icon className="h-[17px] w-[17px]" />
-              <span>{item.label}</span>
+              <Icon className="h-[18px] w-[18px]" weight={active ? "fill" : "regular"} />
             </Link>
           );
         })}

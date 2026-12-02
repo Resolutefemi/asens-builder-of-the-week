@@ -43,12 +43,12 @@ export function ProjectCard({
   const isOwn = viewerId !== null && project.builder.id === viewerId;
 
   return (
-    <article className="glass glass-lift group relative flex flex-col gap-3.5 rounded-3xl p-4 sm:p-5">
-      <div className="flex flex-row items-start gap-3.5 sm:items-center sm:gap-5">
+    <article className="glass glass-lift group relative flex flex-col gap-3 rounded-3xl p-3.5 sm:gap-3.5 sm:p-5">
+      <div className="flex flex-row items-start gap-3 sm:items-center sm:gap-5">
         {rank > 0 && (
           <span
             className={cn(
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-semibold tabular-nums",
+              "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold tabular-nums sm:h-8 sm:w-8 sm:rounded-xl sm:text-sm",
               rank === 1
                 ? "bg-gold/15 text-gold"
                 : rank <= 3
@@ -62,17 +62,17 @@ export function ProjectCard({
 
         <Link
           href={`/project/${project.slug}`}
-          className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-border transition-transform group-hover:scale-[1.03] sm:h-20 sm:w-20"
+          className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border transition-transform group-hover:scale-[1.03] sm:h-20 sm:w-20 sm:rounded-2xl"
           aria-label={`Open ${project.title}`}
         >
           <Thumb project={project} />
         </Link>
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <Link
               href={`/project/${project.slug}`}
-              className="font-display truncate text-base font-bold tracking-tight transition-opacity hover:opacity-80 sm:text-lg"
+              className="font-display truncate text-[15px] font-bold tracking-tight transition-opacity hover:opacity-80 sm:text-lg"
             >
               {project.title}
             </Link>
@@ -82,11 +82,14 @@ export function ProjectCard({
               </span>
             )}
           </div>
-          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{project.tagline}</p>
-          <TechPills tags={project.techStack} className="mt-2.5" max={4} />
+          <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-muted-foreground sm:text-sm">
+            {project.tagline}
+          </p>
+          <TechPills tags={project.techStack} className="mt-2" max={4} />
         </div>
 
-        <div className="ml-auto flex shrink-0 flex-col items-end gap-2">
+        {/* Phones vote from the footer row so the title gets the width. */}
+        <div className="ml-auto hidden shrink-0 flex-col items-end gap-2 sm:flex">
           <UpvoteButton
             projectId={project.id}
             initialCount={project.voteCount}
@@ -125,26 +128,39 @@ export function ProjectCard({
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-border/60 pt-3">
+      <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 sm:pt-3">
         <Link
           href={`/builder/${project.builder.matricNumber.replaceAll("/", "-")}`}
-          className="flex w-fit items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
+          className="flex min-w-0 w-fit items-center gap-1.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
         >
-          <Avatar mediaId={project.builder.avatarMediaId} name={project.builder.fullName} className="h-6 w-6 text-[10px]" />
-          <span className="font-medium">{project.builder.fullName}</span>
+          <Avatar mediaId={project.builder.avatarMediaId} name={project.builder.fullName} className="h-5 w-5 text-[9px] sm:h-6 sm:w-6 sm:text-[10px]" />
+          <span className="truncate font-medium">{project.builder.fullName}</span>
           {project.builder.level && (
-            <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[10px] text-subtle">
+            <span className="hidden shrink-0 rounded-full bg-muted px-2 py-0.5 font-mono text-[10px] text-subtle sm:inline">
               {levelLabel(project.builder.level)}
             </span>
           )}
         </Link>
 
-        <Link
-          href={`/project/${project.slug}`}
-          className="font-mono text-[11px] text-subtle transition-colors hover:text-foreground"
-        >
-          View details
-        </Link>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <span className="sm:hidden">
+            <UpvoteButton
+              projectId={project.id}
+              initialCount={project.voteCount}
+              initialVoted={project.hasVoted}
+              signedIn={viewerId !== null}
+              isOwn={isOwn}
+              votingOpen={votingOpen}
+              size="sm"
+            />
+          </span>
+          <Link
+            href={`/project/${project.slug}`}
+            className="font-mono text-[10.5px] text-subtle transition-colors hover:text-foreground sm:text-[11px]"
+          >
+            View details
+          </Link>
+        </div>
       </div>
     </article>
   );
