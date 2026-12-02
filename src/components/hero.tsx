@@ -28,7 +28,6 @@ export function Hero({
           <div className="glass flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
                 Weekly Leaderboard · {totalBuilds} {totalBuilds === 1 ? "build" : "builds"} live
               </div>
               <h1 className="font-display mt-4 text-3xl font-bold tracking-tight sm:text-4xl">

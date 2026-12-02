@@ -50,8 +50,7 @@ export default async function SubmitPage({
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-            <span className="h-2 w-2 rounded-full bg-accent" />
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
             {cycleLabel(cycle)}
           </p>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
