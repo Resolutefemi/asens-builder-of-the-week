@@ -28,8 +28,8 @@ export function MobileDock({ viewer }: { viewer: ViewerProp }) {
   const items = [
     { href: "/", label: "Home", icon: House },
     { href: "/builders", label: "Builders", icon: Users },
-    { href: "/submit", label: "Submit", icon: Plus, accent: true },
     { href: "/leaderboard", label: "Tracks", icon: Trophy },
+    { href: "/submit", label: "Submit", icon: Plus, accent: true },
     { href: "/github", label: "GitHub", icon: GithubLogo },
     { href: "/archive", label: "Archive", icon: Archive },
     { href: profileHref, label: viewer ? "Profile" : "Verify", icon: User },
