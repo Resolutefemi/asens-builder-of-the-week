@@ -68,3 +68,6 @@ server.log
 
 # local OCR language data (fetched from CDN at runtime)
 /eng.traineddata
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
