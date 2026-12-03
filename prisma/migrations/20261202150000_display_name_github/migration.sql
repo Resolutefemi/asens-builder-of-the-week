@@ -1,12 +1,14 @@
 -- Public display name + GitHub activity snapshot
 
+-- IF NOT EXISTS keeps this safe on databases where the boot-time column sync
+-- (scripts/ensure-schema.cjs) already added these columns.
 ALTER TABLE "Student"
-  ADD COLUMN "displayName" TEXT,
-  ADD COLUMN "githubFollowers" INTEGER NOT NULL DEFAULT 0,
-  ADD COLUMN "githubFollowing" INTEGER NOT NULL DEFAULT 0,
-  ADD COLUMN "githubPublicRepos" INTEGER NOT NULL DEFAULT 0,
-  ADD COLUMN "githubStars" INTEGER NOT NULL DEFAULT 0,
-  ADD COLUMN "githubCommits" INTEGER NOT NULL DEFAULT 0,
-  ADD COLUMN "githubLanguages" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
-  ADD COLUMN "githubAvatarUrl" TEXT,
-  ADD COLUMN "githubSyncedAt" TIMESTAMP(3);
+  ADD COLUMN IF NOT EXISTS "displayName" TEXT,
+  ADD COLUMN IF NOT EXISTS "githubFollowers" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS "githubFollowing" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS "githubPublicRepos" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS "githubStars" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS "githubCommits" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS "githubLanguages" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+  ADD COLUMN IF NOT EXISTS "githubAvatarUrl" TEXT,
+  ADD COLUMN IF NOT EXISTS "githubSyncedAt" TIMESTAMP(3);
